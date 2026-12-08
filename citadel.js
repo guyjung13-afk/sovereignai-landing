@@ -94,7 +94,7 @@
         var ctx = rain.getContext('2d');
         if (!ctx) return;
 
-        var chars = '01SOVEREIGNAIWALLACEAIRGAPPRIVACYLOCALENCLAVEVAULTSPIRECITADEL'.split('');
+        var chars = '01SOVEREIGNAIAIRGAPPRIVACYLOCALENCLAVEVAULTSPIRECITADEL'.split('');
         var fontSize = 13;
         var drops = [];
         var intervalId = 0;
