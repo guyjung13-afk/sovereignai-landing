@@ -53,9 +53,13 @@
                     gl.clearColor(0, 0, 0, 0);
                     gl.clear(gl.COLOR_BUFFER_BIT);
                     gl.drawArrays(gl.POINTS, 0, 800);
-                    requestAnimationFrame(render);
                 }
                 render();
+                var fieldResizeTimer = 0;
+                window.addEventListener('resize', function () {
+                    if (fieldResizeTimer) clearTimeout(fieldResizeTimer);
+                    fieldResizeTimer = window.setTimeout(render, 120);
+                });
             }
         }
     } else if (document.getElementById('resonant-field')) {
