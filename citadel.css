@@ -491,6 +491,9 @@ body > nav {
         color 0.25s ease;
 }
 
+.hero-section__signal:nth-child(2) { --signal-i: 1; }
+.hero-section__signal:nth-child(3) { --signal-i: 2; }
+
 .hero-section__signal:last-child {
     border-bottom: none;
 }

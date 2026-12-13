@@ -2,6 +2,7 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://formsubmit.co; form-action 'self' https://formsubmit.co; base-uri 'self'; object-src 'none'; upgrade-insecure-requests">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>SovereignAI &mdash; Your AI. Your Data. Your Privacy.</title>
     <meta name="description" content="SovereignAI builds AI systems that organizations own and control. Hardware-rooted, air-gapped, zero cloud dependency.">
@@ -24,7 +25,7 @@
     <link rel="apple-touch-icon" href="sigil.svg">
     <link rel="preload" href="fonts/inter-latin-var.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="preload" href="fonts/jetbrains-mono-latin-var.woff2" as="font" type="font/woff2" crossorigin>
-    <link rel="stylesheet" href="citadel.css?v=20261208b">
+    <link rel="stylesheet" href="citadel.css?v=20261213a">
     <script type="application/ld+json">
     {
         "@context": "https://schema.org",
@@ -155,17 +156,17 @@
             </div>
 
             <ul class="hero-section__signals" aria-label="Operating principles">
-                <li class="hero-section__signal" style="--signal-i: 0">
+                <li class="hero-section__signal">
                     <span class="hero-section__signal-key">01</span>
                     <span class="hero-section__signal-title">On-Premise</span>
                     <span class="hero-section__signal-val">Bare-metal inference inside your perimeter. No shared tenancy, no remote control plane.</span>
                 </li>
-                <li class="hero-section__signal" style="--signal-i: 1">
+                <li class="hero-section__signal">
                     <span class="hero-section__signal-key">02</span>
                     <span class="hero-section__signal-title">Zero Egress</span>
                     <span class="hero-section__signal-val">No telemetry, no training leakage, no outbound API calls. Data never leaves the enclave.</span>
                 </li>
-                <li class="hero-section__signal" style="--signal-i: 2">
+                <li class="hero-section__signal">
                     <span class="hero-section__signal-key">03</span>
                     <span class="hero-section__signal-title">Offline-Capable</span>
                     <span class="hero-section__signal-val">Full stack continues under air-gap or contested links. Sovereignty does not require uptime elsewhere.</span>
@@ -630,54 +631,6 @@
         <p class="footer-copy">&copy; 2026 SovereignAI LLC. All rights reserved.</p>
     </footer>
 
-    <script src="citadel.js?v=20261213a"></script>
-    <script>
-        const form = document.getElementById('briefing-form');
-        const success = document.getElementById('form-success');
-        const error = document.getElementById('form-error');
-
-        if (form) {
-            form.addEventListener('submit', async (e) => {
-                e.preventDefault();
-                const btn = form.querySelector('button[type="submit"]');
-                const label = btn ? btn.querySelector('.btn-text') : null;
-                const originalLabel = label ? label.textContent : (btn ? btn.innerHTML : '');
-                if (btn) {
-                    btn.disabled = true;
-                    btn.setAttribute('aria-busy', 'true');
-                    if (label) label.textContent = 'Sending...';
-                    else btn.textContent = 'Sending...';
-                }
-
-                try {
-                    const formData = new FormData(form);
-                    const res = await fetch(form.action, {
-                        method: 'POST',
-                        body: formData,
-                        headers: { 'Accept': 'application/json' }
-                    });
-
-                    const json = await res.json().catch(() => ({}));
-                    if (res.ok && (json.success === true || json.success === 'true')) {
-                        form.reset();
-                        form.classList.add('hidden');
-                        success.classList.remove('hidden');
-                        error.classList.add('hidden');
-                    } else {
-                        throw new Error(json.message || 'Submission failed');
-                    }
-                } catch {
-                    error.classList.remove('hidden');
-                    success.classList.add('hidden');
-                    if (btn) {
-                        btn.disabled = false;
-                        btn.removeAttribute('aria-busy');
-                        if (label) label.textContent = originalLabel;
-                        else btn.innerHTML = originalLabel;
-                    }
-                }
-            });
-        }
-    </script>
+    <script src="citadel.js?v=20261213b"></script>
 </body>
 </html>

@@ -273,4 +273,52 @@
         });
     });
 
+    // Briefing form: AJAX submit to FormSubmit.
+    // Lives here (not inline) so the CSP can keep script-src 'self' with no 'unsafe-inline'.
+    var briefingForm = document.getElementById('briefing-form');
+    var formSuccess = document.getElementById('form-success');
+    var formError = document.getElementById('form-error');
+    if (briefingForm && window.fetch && window.FormData) {
+        briefingForm.addEventListener('submit', function (e) {
+            e.preventDefault();
+            var btn = briefingForm.querySelector('button[type="submit"]');
+            var label = btn ? btn.querySelector('.btn-text') : null;
+            var originalLabel = label ? label.textContent : (btn ? btn.textContent : '');
+            if (btn) {
+                btn.disabled = true;
+                btn.setAttribute('aria-busy', 'true');
+                if (label) label.textContent = 'Sending...';
+                else btn.textContent = 'Sending...';
+            }
+
+            function fail() {
+                if (formError) formError.classList.remove('hidden');
+                if (formSuccess) formSuccess.classList.add('hidden');
+                if (btn) {
+                    btn.disabled = false;
+                    btn.removeAttribute('aria-busy');
+                    if (label) label.textContent = originalLabel;
+                    else btn.textContent = originalLabel;
+                }
+            }
+
+            fetch(briefingForm.action, {
+                method: 'POST',
+                body: new FormData(briefingForm),
+                headers: { 'Accept': 'application/json' }
+            }).then(function (res) {
+                return res.json().catch(function () { return {}; }).then(function (json) {
+                    if (res.ok && (json.success === true || json.success === 'true')) {
+                        briefingForm.reset();
+                        briefingForm.classList.add('hidden');
+                        if (formSuccess) formSuccess.classList.remove('hidden');
+                        if (formError) formError.classList.add('hidden');
+                    } else {
+                        fail();
+                    }
+                });
+            }).catch(fail);
+        });
+    }
+
 })();
