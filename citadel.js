@@ -3,6 +3,14 @@
 
     var reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
+    // Contact links: build the address at runtime so it never appears in the
+    // HTML source for scrapers. Without JS, the markup href (the briefing form) stays.
+    var mailAddr = ['guy', 'sovereignai.llc'].join('@');
+    document.querySelectorAll('a[data-mail]').forEach(function (a) {
+        a.href = 'mailto:' + mailAddr;
+        if (a.hasAttribute('data-mail-show')) a.textContent = mailAddr;
+    });
+
     // Mobile nav
     var toggle = document.querySelector('.nav-toggle');
     var links = document.querySelector('.nav-links');

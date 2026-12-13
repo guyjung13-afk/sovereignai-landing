@@ -36,12 +36,10 @@
                 "alternateName": "SovereignAI",
                 "url": "https://sovereignai.llc/",
                 "logo": "https://sovereignai.llc/sigil.svg",
-                "email": "guy@sovereignai.llc",
                 "description": "Sovereign, on-premise AI systems on operator-owned hardware with zero data egress, for energy, defense, healthcare, finance, and other critical sectors.",
                 "contactPoint": {
                     "@type": "ContactPoint",
                     "contactType": "sales",
-                    "email": "guy@sovereignai.llc",
                     "url": "https://sovereignai.llc/#inquiry"
                 }
             },
@@ -595,7 +593,7 @@
                 <!-- Email formatting helpers (FormSubmit) -->
                 <input type="hidden" name="_subject" value="New SovereignAI Clandestine Briefing Request">
                 <input type="hidden" name="_template" value="table">
-                <input type="text" name="_gotcha" class="inquiry__honeypot" tabindex="-1" autocomplete="off" aria-hidden="true">
+                <input type="text" name="_honey" class="inquiry__honeypot" tabindex="-1" autocomplete="off" aria-hidden="true">
 
                 <div class="inquiry__actions">
                     <button type="submit" id="submit-btn" class="inquiry__submit">
@@ -603,7 +601,7 @@
                         <span class="inquiry__submit-arrow" aria-hidden="true">→</span>
                     </button>
                     <p class="inquiry__assurance">
-                        Handled in confidence. This form is relayed to our inbox by a third-party service (FormSubmit) &mdash; for sensitive details, email <a href="mailto:guy@sovereignai.llc">guy@sovereignai.llc</a> directly. See our <a href="privacy.html">Privacy Policy</a>.
+                        Handled in confidence. This form is relayed to our inbox by a third-party service (FormSubmit) &mdash; for sensitive details, email <a href="#inquiry" data-mail data-mail-show>guy [at] sovereignai.llc</a> directly. See our <a href="privacy.html">Privacy Policy</a>.
                     </p>
                 </div>
             </form>
@@ -617,7 +615,7 @@
 
             <div id="form-error" class="inquiry__status inquiry__status--error hidden" role="alert">
                 <p class="inquiry__status-title">Submission Failed</p>
-                <p class="inquiry__status-body">Please try again or contact us directly at <a href="mailto:guy@sovereignai.llc">guy@sovereignai.llc</a></p>
+                <p class="inquiry__status-body">Please try again or contact us directly at <a href="#inquiry" data-mail data-mail-show>guy [at] sovereignai.llc</a></p>
             </div>
         </div>
     </section>
@@ -627,12 +625,12 @@
         <nav class="footer-links" aria-label="Footer">
             <a href="privacy.html">Privacy Policy</a>
             <a href="terms.html">Terms of Service</a>
-            <a href="mailto:guy@sovereignai.llc">Contact</a>
+            <a href="#inquiry" data-mail>Contact</a>
         </nav>
         <p class="footer-copy">&copy; 2026 SovereignAI LLC. All rights reserved.</p>
     </footer>
 
-    <script src="citadel.js?v=20261208a"></script>
+    <script src="citadel.js?v=20261213a"></script>
     <script>
         const form = document.getElementById('briefing-form');
         const success = document.getElementById('form-success');

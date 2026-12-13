@@ -21,7 +21,7 @@ Supported hardware includes NVIDIA, AMD, Tenstorrent, Apple Silicon, Intel Gaudi
 
 ## Contact
 
-- [Email](mailto:guy@sovereignai.llc): guy@sovereignai.llc
+- [Request a Briefing](https://sovereignai.llc/#inquiry): Contact form for briefing and general inquiries
 
 ## Optional
 
