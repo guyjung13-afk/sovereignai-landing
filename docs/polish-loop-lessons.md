@@ -59,7 +59,7 @@ Flags:
 - Badge may say **SECURE CHANNEL**; labels must be operator-clear (Name, Email, Organization & Role, Briefing Focus).
 - Primary button: **Request Briefing** (not cryptic transfer jargon).
 - Local `.hidden` utility required for success/error.
-- Preserve: `id="inquiry"`, `id="briefing-form"`, field ids, FormSubmit to `guy@sovereignai.llc`, `_subject` / `_template` / `_gotcha`.
+- Preserve: `id="inquiry"`, `id="briefing-form"`, field ids, FormSubmit via its random-string alias (never the raw address), `_subject` / `_template` / `_honey` (FormSubmit's honeypot name; `_gotcha` is Formspree's and does nothing here). Contact links use `data-mail` and are assembled in `citadel.js`; do not hard-code `mailto:` addresses in HTML.
 
 ### Shared
 
