@@ -23,7 +23,7 @@ no inline scripts, no `style=""` attributes, no `<style>` blocks, no third-party
 | `hashes` | 02 | Replace `sha256: pending` with the full hash; drop the `rd-pending` class. |
 | `failures` | 03 | Replace the empty row with one row per load failure, timeout, or voided run. If none, change the empty-row text to say so. |
 | `limits` | 03 | Replace the `rd-pending-block` paragraph with the known limits list. |
-| `repo-link` | 04 | Swap the `<span class="cta rd-cta--pending">` for `<a class="cta" href="https://github.com/...">View the repository</a>`. |
+| `repo-link` | 04 | Swap the `<span class="cta rd-cta--pending">` for `<a class="cta" href="...">View details</a>`. |
 | `archive` | 05 | Replace the empty `<li>` with entries, newest first (template below). |
 
 Archive entry template (the `id` is the permanent deep link, e.g. `/research#r-2026-12-17`):
