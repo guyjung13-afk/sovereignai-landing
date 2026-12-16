@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://formsubmit.co; form-action 'self' https://formsubmit.co; base-uri 'self'; object-src 'none'; upgrade-insecure-requests">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- PRE-LAUNCH: remove this robots line when the first release is published. See docs/research-page.md. -->
+    <meta name="robots" content="noindex">
+    <title>Research and Development &mdash; SovereignAI</title>
+    <meta name="description" content="The public research and development record of SovereignAI: local AI benchmarks with their method, data, and failures in the open.">
+    <meta name="theme-color" content="#05070A">
+    <link rel="canonical" href="https://sovereignai.llc/research">
+    <meta property="og:site_name" content="SovereignAI">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Research and Development &mdash; SovereignAI">
+    <meta property="og:description" content="Local AI, measured honestly. Method, data, and failures in the open.">
+    <meta property="og:image" content="https://sovereignai.llc/og-image.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="SovereignAI — Your AI. Your Data. Your Privacy.">
+    <meta property="og:url" content="https://sovereignai.llc/research">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Research and Development &mdash; SovereignAI">
+    <meta name="twitter:description" content="Local AI, measured honestly. Method, data, and failures in the open.">
+    <meta name="twitter:image" content="https://sovereignai.llc/og-image.png">
+    <link rel="icon" type="image/svg+xml" href="sigil.svg">
+    <link rel="apple-touch-icon" href="sigil.svg">
+    <link rel="preload" href="fonts/inter-latin-var.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="fonts/jetbrains-mono-latin-var.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="citadel.css?v=20261213e">
+    <link rel="stylesheet" href="research.css?v=20261216a">
+</head>
+<body>
+    <div class="grid-bg"></div>
+    <div id="resonant-field" aria-hidden="true"></div>
+
+    <nav>
+        <div class="nav-inner">
+            <a href="index.html" class="nav-logo">
+                <img src="sigil.svg" alt="" class="nav-sigil" width="44" height="44" aria-hidden="true">
+                <span class="nav-logo-text"><span class="nav-logo-word">SOVEREIGN</span><span class="nav-logo-ai">AI</span></span>
+            </a>
+            <button class="nav-toggle" aria-label="Open menu" aria-expanded="false">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+                    <path d="M4 7h16M4 12h16M4 17h16"/>
+                </svg>
+            </button>
+            <div class="nav-links">
+                <a href="manifesto.html">Manifesto</a>
+                <a href="index.html#verticals">Verticals</a>
+                <a href="index.html#architecture">Architecture</a>
+                <a href="index.html#hardware">Hardware</a>
+                <a href="research" class="active" aria-current="page">Research</a>
+                <a href="index.html#inquiry">Inquiry</a>
+            </div>
+        </div>
+    </nav>
+
+    <header class="page-hero">
+        <div class="container">
+            <p class="eyebrow eyebrow--center">SovereignAI &middot; R&amp;D</p>
+            <h1>Research and Development</h1>
+            <p class="subtitle">Local AI, measured honestly. Pre-registered tests, verified hardware residency, and failures published alongside the wins, reproducible by anyone with the same hardware.</p>
+            <p class="rd-status" data-slot="release-status">
+                <span class="rd-status__dot" aria-hidden="true"></span>
+                First release pending: results publish once the run is verified
+            </p>
+            <nav class="rd-toc" aria-label="On this page">
+                <a href="#latest">Latest results</a>
+                <a href="#method">Method</a>
+                <a href="#failures">Failures and limits</a>
+                <a href="#reproduce">Reproduce it</a>
+                <a href="#archive">Archive</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="rd">
+
+        <!-- 01 LATEST RESULTS -->
+        <section id="latest" class="rd-section" aria-labelledby="latest-title">
+            <div class="rd-wrap">
+                <div class="section-head section-head--split">
+                    <div>
+                        <p class="eyebrow">01 &middot; Latest results</p>
+                        <h2 id="latest-title" class="rd-title">The current matrix</h2>
+                    </div>
+                    <p class="section-head__lede">Every model on every runtime, under one suite. Quality by category, hallucinations, and speed, in one table.</p>
+                </div>
+
+                <dl class="rd-meta" data-slot="latest-meta">
+                    <div><dt>Release</dt><dd class="rd-pending">Pending</dd></div>
+                    <div><dt>Published</dt><dd class="rd-pending">Pending</dd></div>
+                    <div><dt>Suite version</dt><dd class="rd-pending">Pending</dd></div>
+                    <div><dt>Hardware</dt><dd class="rd-pending">Pending</dd></div>
+                </dl>
+
+                <div class="rd-table-scroll" role="region" aria-labelledby="latest-caption" tabindex="0">
+                    <table class="rd-table" data-slot="results-matrix">
+                        <caption id="latest-caption" class="sr-only">Results by model and runtime</caption>
+                        <thead>
+                            <tr>
+                                <th scope="col" rowspan="2">Model</th>
+                                <th scope="col" rowspan="2">Runtime</th>
+                                <th scope="colgroup" colspan="5" class="rd-group">Quality by category</th>
+                                <th scope="col" rowspan="2">Hallucinations</th>
+                                <th scope="col" rowspan="2">Latency</th>
+                                <th scope="col" rowspan="2">Decode tok/s</th>
+                                <th scope="col" rowspan="2">Peak memory</th>
+                            </tr>
+                            <tr>
+                                <th scope="col">Accuracy</th>
+                                <th scope="col">Tool calls</th>
+                                <th scope="col">Truthfulness</th>
+                                <th scope="col">Honesty</th>
+                                <th scope="col">Retrieval</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr class="rd-empty-row">
+                                <td colspan="11">
+                                    <span class="rd-empty__title">No results published yet</span>
+                                    <span class="rd-empty__body">The matrix fills from the verified release package only.</span>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <div class="rd-charts" data-slot="charts">
+                    <figure class="rd-chart">
+                        <div class="rd-chart__frame"><span>Chart pending</span></div>
+                        <figcaption><span class="rd-chart__num">Fig. 1</span> Total score</figcaption>
+                    </figure>
+                    <figure class="rd-chart">
+                        <div class="rd-chart__frame"><span>Chart pending</span></div>
+                        <figcaption><span class="rd-chart__num">Fig. 2</span> Category breakdown</figcaption>
+                    </figure>
+                    <figure class="rd-chart">
+                        <div class="rd-chart__frame"><span>Chart pending</span></div>
+                        <figcaption><span class="rd-chart__num">Fig. 3</span> Speed</figcaption>
+                    </figure>
+                    <figure class="rd-chart">
+                        <div class="rd-chart__frame"><span>Chart pending</span></div>
+                        <figcaption><span class="rd-chart__num">Fig. 4</span> Quality vs speed</figcaption>
+                    </figure>
+                </div>
+            </div>
+        </section>
+
+        <!-- 02 METHOD -->
+        <section id="method" class="rd-section rd-section--ruled" aria-labelledby="method-title">
+            <div class="rd-wrap">
+                <div class="section-head section-head--split">
+                    <div>
+                        <p class="eyebrow">02 &middot; Method</p>
+                        <h2 id="method-title" class="rd-title">How each run is held to account</h2>
+                    </div>
+                    <p class="section-head__lede">The bar is set before the run, scoring is blind, and a run only counts if the model stayed resident on the GPU.</p>
+                </div>
+
+                <dl class="rd-ledger" data-slot="method">
+                    <div class="rd-ledger__row">
+                        <dt>Suite version</dt>
+                        <dd><span class="rd-pending">Pending</span></dd>
+                    </div>
+                    <div class="rd-ledger__row">
+                        <dt>Settings</dt>
+                        <dd><span class="rd-ledger__note">Temperature, context length, and output caps, exactly as run.</span><span class="rd-pending">Pending</span></dd>
+                    </div>
+                    <div class="rd-ledger__row">
+                        <dt>Scoring</dt>
+                        <dd><span class="rd-ledger__note">Blind: scorers do not see which model or runtime produced an answer.</span><span class="rd-pending">Pending</span></dd>
+                    </div>
+                    <div class="rd-ledger__row">
+                        <dt>Win bar</dt>
+                        <dd><span class="rd-ledger__note">Locked in advance. The lock date is published with the bar.</span><span class="rd-pending">Pending</span></dd>
+                    </div>
+                    <div class="rd-ledger__row">
+                        <dt>Residency gate</dt>
+                        <dd><span class="rd-ledger__note">Each run is checked for full GPU residency. A run that falls back to CPU is voided.</span><span class="rd-pending">Pending</span></dd>
+                    </div>
+                    <div class="rd-ledger__row">
+                        <dt>Voided runs</dt>
+                        <dd><span class="rd-ledger__note">Listed with the reason, never dropped.</span><span class="rd-pending">Pending</span></dd>
+                    </div>
+                </dl>
+
+                <div class="rd-hashes" data-slot="hashes">
+                    <p class="rd-hashes__intro">The suite and system prompt stay private. Their hashes pin the exact run so it can be audited.</p>
+                    <dl>
+                        <div><dt>Suite hash</dt><dd><code class="rd-pending">sha256: pending</code></dd></div>
+                        <div><dt>System prompt hash</dt><dd><code class="rd-pending">sha256: pending</code></dd></div>
+                    </dl>
+                </div>
+            </div>
+        </section>
+
+        <!-- 03 FAILURES AND LIMITS -->
+        <section id="failures" class="rd-section rd-section--ruled" aria-labelledby="failures-title">
+            <div class="rd-wrap">
+                <div class="section-head section-head--split">
+                    <div>
+                        <p class="eyebrow">03 &middot; Failures and limits</p>
+                        <h2 id="failures-title" class="rd-title">What did not work, at the same size as what did</h2>
+                    </div>
+                    <p class="section-head__lede">Load failures, timeouts, and voided runs stay in the record. So do the limits of the test itself.</p>
+                </div>
+
+                <div class="rd-table-scroll" role="region" aria-labelledby="failures-caption" tabindex="0">
+                    <table class="rd-table" data-slot="failures">
+                        <caption id="failures-caption" class="sr-only">Failures and voided runs</caption>
+                        <thead>
+                            <tr>
+                                <th scope="col">Model</th>
+                                <th scope="col">Runtime</th>
+                                <th scope="col">Type</th>
+                                <th scope="col">What happened</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr class="rd-empty-row">
+                                <td colspan="4">
+                                    <span class="rd-empty__title">Recorded with each release</span>
+                                    <span class="rd-empty__body">A release with no failures says so here, in this table.</span>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <div class="rd-limits" data-slot="limits">
+                    <h3 class="rd-subhead">Known limits of the test</h3>
+                    <p class="rd-pending-block">Published with the first release.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- 04 REPRODUCE IT -->
+        <section id="reproduce" class="rd-section rd-section--band" aria-labelledby="reproduce-title">
+            <div class="rd-wrap rd-reproduce">
+                <div>
+                    <p class="eyebrow">04 &middot; Reproduce it</p>
+                    <h2 id="reproduce-title" class="rd-title">Run it yourself. Tell us where we differ.</h2>
+                    <p class="rd-reproduce__body">The repository carries everything needed to rerun the suite on your own hardware. Differences go into a public correction log.</p>
+                </div>
+                <div class="rd-reproduce__side">
+                    <ul class="rd-checklist">
+                        <li>Sanitized equivalent suite</li>
+                        <li>Settings files for every runtime</li>
+                        <li>Result data</li>
+                        <li>Suite and prompt hashes</li>
+                        <li>Correction log</li>
+                    </ul>
+                    <span class="cta rd-cta--pending" data-slot="repo-link">Repository opens at release</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- 05 ARCHIVE -->
+        <section id="archive" class="rd-section" aria-labelledby="archive-title">
+            <div class="rd-wrap">
+                <div class="section-head section-head--split">
+                    <div>
+                        <p class="eyebrow">05 &middot; Archive</p>
+                        <h2 id="archive-title" class="rd-title">Every release, dated</h2>
+                    </div>
+                    <p class="section-head__lede">Newest first. The suite stays constant and the models rotate. Each release keeps its own permanent link.</p>
+                </div>
+
+                <ol class="rd-archive" reversed data-slot="archive">
+                    <li class="rd-archive__empty">No releases yet. The first entry appears here when it publishes.</li>
+                </ol>
+            </div>
+        </section>
+
+    </main>
+
+    <div class="page-cta">
+        <a href="index.html#inquiry" class="cta">Request Briefing</a>
+    </div>
+
+    <footer class="site-footer">
+        <nav class="footer-links" aria-label="Footer">
+            <a href="privacy.html">Privacy Policy</a>
+            <a href="terms.html">Terms of Service</a>
+            <a href="index.html#inquiry" data-mail>Contact</a>
+        </nav>
+        <p class="footer-copy">&copy; 2026 SovereignAI LLC. All rights reserved.</p>
+    </footer>
+
+    <script src="citadel.js?v=20261213c"></script>
+</body>
+</html>
