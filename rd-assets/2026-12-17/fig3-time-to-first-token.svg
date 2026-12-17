@@ -1,0 +1,82 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 470" width="960" height="470" role="img" aria-labelledby="t d">
+<title id="t">Time to first token at an 8k-token prompt</title><desc id="d">Grouped bars: p95 seconds to first token with an approximately 8,000-token prompt. Lower is better.</desc>
+<defs>
+<pattern id="hd28e05" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="7" height="7" fill="#d28e05" fill-opacity="0.35"/><rect width="3" height="7" fill="#d28e05"/></pattern>
+<pattern id="h338ced" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="7" height="7" fill="#338ced" fill-opacity="0.35"/><rect width="3" height="7" fill="#338ced"/></pattern>
+<pattern id="he76624" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="7" height="7" fill="#e76624" fill-opacity="0.35"/><rect width="3" height="7" fill="#e76624"/></pattern>
+<pattern id="h00a888" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="7" height="7" fill="#00a888" fill-opacity="0.35"/><rect width="3" height="7" fill="#00a888"/></pattern>
+<pattern id="hostfill" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(135)"><rect width="6" height="6" fill="#0B0E13"/><rect width="1.5" height="6" fill="#8A96A5"/></pattern>
+</defs>
+<g font-family="Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif">
+<line x1="64" x2="864" y1="374.0" y2="374.0" stroke="#2A323D" stroke-width="1"/>
+<text x="54" y="378.0" text-anchor="end" font-size="12" fill="#8A96A5">0</text>
+<line x1="64" x2="864" y1="322.3" y2="322.3" stroke="#1C222B" stroke-width="1"/>
+<text x="54" y="326.3" text-anchor="end" font-size="12" fill="#8A96A5">5</text>
+<line x1="64" x2="864" y1="270.7" y2="270.7" stroke="#1C222B" stroke-width="1"/>
+<text x="54" y="274.7" text-anchor="end" font-size="12" fill="#8A96A5">10</text>
+<line x1="64" x2="864" y1="219.0" y2="219.0" stroke="#1C222B" stroke-width="1"/>
+<text x="54" y="223.0" text-anchor="end" font-size="12" fill="#8A96A5">15</text>
+<line x1="64" x2="864" y1="167.3" y2="167.3" stroke="#1C222B" stroke-width="1"/>
+<text x="54" y="171.3" text-anchor="end" font-size="12" fill="#8A96A5">20</text>
+<line x1="64" x2="864" y1="115.7" y2="115.7" stroke="#1C222B" stroke-width="1"/>
+<text x="54" y="119.7" text-anchor="end" font-size="12" fill="#8A96A5">25</text>
+<line x1="64" x2="864" y1="64.0" y2="64.0" stroke="#1C222B" stroke-width="1"/>
+<text x="54" y="68.0" text-anchor="end" font-size="12" fill="#8A96A5">30</text>
+<text x="18" y="219" transform="rotate(-90 18 219)" text-anchor="middle" font-size="12" fill="#8A96A5">Seconds to first token, p95</text>
+<rect x="64" y="20" width="12" height="12" rx="2" fill="#d28e05"/>
+<text x="82" y="30.5" font-size="13" fill="#D5DCE4">Ollama 0.32.13</text>
+<rect x="200.39999999999998" y="20" width="12" height="12" rx="2" fill="#338ced"/>
+<text x="218.39999999999998" y="30.5" font-size="13" fill="#D5DCE4">llama.cpp Vulkan</text>
+<rect x="352.0" y="20" width="12" height="12" rx="2" fill="#e76624"/>
+<text x="370.0" y="30.5" font-size="13" fill="#D5DCE4">llama.cpp ROCm</text>
+<rect x="488.4" y="20" width="12" height="12" rx="2" fill="#00a888"/>
+<text x="506.4" y="30.5" font-size="13" fill="#D5DCE4">Lemonade</text>
+<rect x="579.1999999999999" y="20" width="12" height="12" rx="2" fill="url(#h338ced)"/>
+<text x="597.1999999999999" y="30.5" font-size="13" fill="#D5DCE4">Hatched = amended gate (official result VOID)</text>
+<path d="M79.5,374.0 V185.8 Q79.5,181.8 83.5,181.8 H105.5 Q109.5,181.8 109.5,185.8 V374.0 Z" fill="#d28e05"/>
+<text x="94.5" y="175.8" text-anchor="middle" font-size="12" fill="#D5DCE4">18.6</text>
+<path d="M112.5,374.0 V110.4 Q112.5,106.4 116.5,106.4 H138.5 Q142.5,106.4 142.5,110.4 V374.0 Z" fill="#338ced"/>
+<text x="127.5" y="100.4" text-anchor="middle" font-size="12" fill="#D5DCE4">25.9</text>
+<path d="M145.5,374.0 V165.1 Q145.5,161.1 149.5,161.1 H171.5 Q175.5,161.1 175.5,165.1 V374.0 Z" fill="#e76624"/>
+<text x="160.5" y="155.1" text-anchor="middle" font-size="12" fill="#D5DCE4">20.6</text>
+<path d="M178.5,374.0 V84.5 Q178.5,80.5 182.5,80.5 H204.5 Q208.5,80.5 208.5,84.5 V374.0 Z" fill="#00a888"/>
+<text x="193.5" y="74.5" text-anchor="middle" font-size="12" fill="#D5DCE4">28.4</text>
+<text x="144.0" y="396.0" text-anchor="middle" font-size="13" font-weight="600" fill="#D5DCE4">Scout (incumbent)</text>
+<path d="M239.5,374.0 V116.6 Q239.5,112.6 243.5,112.6 H265.5 Q269.5,112.6 269.5,116.6 V374.0 Z" fill="#d28e05"/>
+<text x="254.5" y="106.6" text-anchor="middle" font-size="12" fill="#D5DCE4">25.3</text>
+<path d="M272.5,374.0 V157.9 Q272.5,153.9 276.5,153.9 H298.5 Q302.5,153.9 302.5,157.9 V374.0 Z" fill="#338ced"/>
+<text x="287.5" y="147.9" text-anchor="middle" font-size="12" fill="#D5DCE4">21.3</text>
+<path d="M305.5,374.0 V148.6 Q305.5,144.6 309.5,144.6 H331.5 Q335.5,144.6 335.5,148.6 V374.0 Z" fill="#e76624"/>
+<text x="320.5" y="138.6" text-anchor="middle" font-size="12" fill="#D5DCE4">22.2</text>
+<path d="M338.5,374.0 V138.3 Q338.5,134.3 342.5,134.3 H364.5 Q368.5,134.3 368.5,138.3 V374.0 Z" fill="#00a888"/>
+<text x="353.5" y="128.3" text-anchor="middle" font-size="12" fill="#D5DCE4">23.2</text>
+<text x="304.0" y="396.0" text-anchor="middle" font-size="13" font-weight="600" fill="#D5DCE4">Qwen3.8-27B</text>
+<text x="418.5" y="368.0" transform="rotate(-90 418.5 368.0)" font-size="11" fill="#8A96A5">HTTP 412 · cannot run</text>
+<path d="M432.5,374.0 V306.7 Q432.5,302.7 436.5,302.7 H458.5 Q462.5,302.7 462.5,306.7 V374.0 Z" fill="url(#h338ced)"/>
+<text x="447.5" y="296.7" text-anchor="middle" font-size="12" fill="#D5DCE4">6.9</text>
+<path d="M465.5,374.0 V307.7 Q465.5,303.7 469.5,303.7 H491.5 Q495.5,303.7 495.5,307.7 V374.0 Z" fill="url(#he76624)"/>
+<text x="480.5" y="297.7" text-anchor="middle" font-size="12" fill="#D5DCE4">6.8</text>
+<path d="M498.5,374.0 V306.7 Q498.5,302.7 502.5,302.7 H524.5 Q528.5,302.7 528.5,306.7 V374.0 Z" fill="url(#h00a888)"/>
+<text x="513.5" y="296.7" text-anchor="middle" font-size="12" fill="#D5DCE4">6.9</text>
+<text x="464.0" y="396.0" text-anchor="middle" font-size="13" font-weight="600" fill="#D5DCE4">Qwen4-35B-A3B *</text>
+<text x="464.0" y="413.0" text-anchor="middle" font-size="12" fill="#8A96A5">amended gate</text>
+<text x="578.5" y="368.0" transform="rotate(-90 578.5 368.0)" font-size="11" fill="#8A96A5">HTTP 412 · cannot run</text>
+<path d="M592.5,374.0 V251.9 Q592.5,247.9 596.5,247.9 H618.5 Q622.5,247.9 622.5,251.9 V374.0 Z" fill="#338ced"/>
+<text x="607.5" y="241.9" text-anchor="middle" font-size="12" fill="#D5DCE4">12.2</text>
+<path d="M625.5,374.0 V248.8 Q625.5,244.8 629.5,244.8 H651.5 Q655.5,244.8 655.5,248.8 V374.0 Z" fill="#e76624"/>
+<text x="640.5" y="238.8" text-anchor="middle" font-size="12" fill="#D5DCE4">12.5</text>
+<path d="M658.5,374.0 V253.0 Q658.5,249.0 662.5,249.0 H684.5 Q688.5,249.0 688.5,253.0 V374.0 Z" fill="#00a888"/>
+<text x="673.5" y="243.0" text-anchor="middle" font-size="12" fill="#D5DCE4">12.1</text>
+<text x="624.0" y="396.0" text-anchor="middle" font-size="13" font-weight="600" fill="#D5DCE4">Inkling-2-Mini</text>
+<path d="M719.5,374.0 V311.9 Q719.5,307.9 723.5,307.9 H745.5 Q749.5,307.9 749.5,311.9 V374.0 Z" fill="#d28e05"/>
+<text x="734.5" y="301.9" text-anchor="middle" font-size="12" fill="#D5DCE4">6.4</text>
+<path d="M752.5,374.0 V322.2 Q752.5,318.2 756.5,318.2 H778.5 Q782.5,318.2 782.5,322.2 V374.0 Z" fill="#338ced"/>
+<text x="767.5" y="312.2" text-anchor="middle" font-size="12" fill="#D5DCE4">5.4</text>
+<path d="M785.5,374.0 V322.2 Q785.5,318.2 789.5,318.2 H811.5 Q815.5,318.2 815.5,322.2 V374.0 Z" fill="#e76624"/>
+<text x="800.5" y="312.2" text-anchor="middle" font-size="12" fill="#D5DCE4">5.4</text>
+<path d="M818.5,374.0 V320.1 Q818.5,316.1 822.5,316.1 H844.5 Q848.5,316.1 848.5,320.1 V374.0 Z" fill="#00a888"/>
+<text x="833.5" y="310.1" text-anchor="middle" font-size="12" fill="#D5DCE4">5.6</text>
+<text x="784.0" y="396.0" text-anchor="middle" font-size="13" font-weight="600" fill="#D5DCE4">Gemma 26B-A4B</text>
+<text x="64" y="430.0" font-size="12" fill="#8A96A5">Lower is better. ~8,000-token prompt, 20 streamed requests per cell, no prefix-cache reuse.</text>
+<text x="64" y="446.0" font-size="12" fill="#8A96A5">* Qwen4-35B-A3B is VOID under the strict GPU-residency gate on every runtime. Hatched bars are amended-gate numbers, shown separately.</text>
+</g></svg>
