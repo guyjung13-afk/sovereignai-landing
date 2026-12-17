@@ -26,7 +26,7 @@
     <link rel="preload" href="fonts/inter-latin-var.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="preload" href="fonts/jetbrains-mono-latin-var.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="citadel.css?v=20261213e">
-    <link rel="stylesheet" href="research.css?v=20261217a">
+    <link rel="stylesheet" href="research.css?v=20261217b">
 </head>
 <body>
     <div class="grid-bg"></div>
@@ -95,7 +95,7 @@
                     <div><dt>Hardware</dt><dd>AMD Ryzen AI Max+ 395 &middot; 128 GB unified</dd></div>
                 </dl>
 
-                <div class="rd-table-scroll" role="region" aria-labelledby="headline-caption" tabindex="0">
+                <div class="rd-table-scroll rd-table-scroll--stack" role="region" aria-labelledby="headline-caption" tabindex="0">
                     <table class="rd-table rd-headline">
                         <caption id="headline-caption">Total score out of 108 (mean of 2 runs) and decode speed, by model and runtime</caption>
                         <thead>
@@ -111,27 +111,27 @@
                         <tbody>
                             <tr>
                                 <th scope="row">Scout <span class="rd-th-sub">incumbent</span></th>
-                                <td><b>97.5</b><span>12.5 tok/s</span></td>
-                                <td><b>83</b><span>17.3 tok/s</span></td>
-                                <td><b>82</b><span>14.8 tok/s</span></td>
-                                <td><b>83</b><span>17.2 tok/s</span></td>
-                                <td class="rd-amended-col rd-dim">&mdash;</td>
+                                <td data-label="Ollama 0.32.13"><b>97.5</b><span>12.5 tok/s</span></td>
+                                <td data-label="llama.cpp Vulkan"><b>83</b><span>17.3 tok/s</span></td>
+                                <td data-label="llama.cpp ROCm"><b>82</b><span>14.8 tok/s</span></td>
+                                <td data-label="Lemonade"><b>83</b><span>17.2 tok/s</span></td>
+                                <td data-label="Amended gate (not official)" class="rd-amended-col rd-dim">&mdash;</td>
                             </tr>
                             <tr>
                                 <th scope="row">Qwen3.8-27B</th>
-                                <td><b>104</b><span>12.2 tok/s</span></td>
-                                <td><b>105</b><span>12.4 tok/s</span></td>
-                                <td><b>104</b><span>12.7 tok/s</span></td>
-                                <td><b>105</b><span>25.8 tok/s &middot; MTP</span></td>
-                                <td class="rd-amended-col rd-dim">&mdash;</td>
+                                <td data-label="Ollama 0.32.13"><b>104</b><span>12.2 tok/s</span></td>
+                                <td data-label="llama.cpp Vulkan"><b>105</b><span>12.4 tok/s</span></td>
+                                <td data-label="llama.cpp ROCm"><b>104</b><span>12.7 tok/s</span></td>
+                                <td data-label="Lemonade"><b>105</b><span>25.8 tok/s &middot; MTP</span></td>
+                                <td data-label="Amended gate (not official)" class="rd-amended-col rd-dim">&mdash;</td>
                             </tr>
                             <tr class="rd-row--void">
                                 <th scope="row">Qwen4-35B-A3B</th>
-                                <td class="rd-cannot">Cannot run<span>HTTP 412</span></td>
-                                <td class="rd-void">VOID<span>strict residency gate</span></td>
-                                <td class="rd-void">VOID<span>strict residency gate</span></td>
-                                <td class="rd-void">VOID<span>strict residency gate</span></td>
-                                <td class="rd-amended-col rd-amended">
+                                <td data-label="Ollama 0.32.13" class="rd-cannot">Cannot run<span>HTTP 412</span></td>
+                                <td data-label="llama.cpp Vulkan" class="rd-void">VOID<span>strict residency gate</span></td>
+                                <td data-label="llama.cpp ROCm" class="rd-void">VOID<span>strict residency gate</span></td>
+                                <td data-label="Lemonade" class="rd-void">VOID<span>strict residency gate</span></td>
+                                <td data-label="Amended gate (not official)" class="rd-amended-col rd-amended">
                                     <span class="rd-amended__line">Vulkan <b>107</b> &middot; 46.4 tok/s</span>
                                     <span class="rd-amended__line">ROCm <b>107</b> &middot; 39.8 tok/s</span>
                                     <span class="rd-amended__line">Lemonade <b>105</b> &middot; 45.4 tok/s</span>
@@ -139,19 +139,19 @@
                             </tr>
                             <tr>
                                 <th scope="row">Inkling-2-Mini</th>
-                                <td class="rd-cannot">Cannot run<span>HTTP 412</span></td>
-                                <td><b>92</b><span>32.8 tok/s</span></td>
-                                <td><b>88</b><span>30.3 tok/s</span></td>
-                                <td><b>80</b><span>32.6 tok/s</span></td>
-                                <td class="rd-amended-col rd-dim">&mdash;</td>
+                                <td data-label="Ollama 0.32.13" class="rd-cannot">Cannot run<span>HTTP 412</span></td>
+                                <td data-label="llama.cpp Vulkan"><b>92</b><span>32.8 tok/s</span></td>
+                                <td data-label="llama.cpp ROCm"><b>88</b><span>30.3 tok/s</span></td>
+                                <td data-label="Lemonade"><b>80</b><span>32.6 tok/s</span></td>
+                                <td data-label="Amended gate (not official)" class="rd-amended-col rd-dim">&mdash;</td>
                             </tr>
                             <tr>
                                 <th scope="row">Gemma 26B-A4B</th>
-                                <td><b>103</b><span>63.7 tok/s</span></td>
-                                <td><b>103.5</b><span>54.9 tok/s</span></td>
-                                <td><b>104</b><span>49.6 tok/s</span></td>
-                                <td><b>104</b><span>55.1 tok/s</span></td>
-                                <td class="rd-amended-col rd-dim">&mdash;</td>
+                                <td data-label="Ollama 0.32.13"><b>103</b><span>63.7 tok/s</span></td>
+                                <td data-label="llama.cpp Vulkan"><b>103.5</b><span>54.9 tok/s</span></td>
+                                <td data-label="llama.cpp ROCm"><b>104</b><span>49.6 tok/s</span></td>
+                                <td data-label="Lemonade"><b>104</b><span>55.1 tok/s</span></td>
+                                <td data-label="Amended gate (not official)" class="rd-amended-col rd-dim">&mdash;</td>
                             </tr>
                         </tbody>
                     </table>
@@ -160,25 +160,29 @@
 
                 <div class="rd-charts">
                     <figure class="rd-chart">
-                        <div class="rd-chart__frame"><img src="rd-assets/2026-12-17/fig1-total-score.svg" width="960" height="470" loading="lazy" alt="Bar chart of total score by model and runtime. Qwen3.8-27B scores 104 to 105 and Gemma 26B-A4B 103 to 104, above the 102.5 win bar. Scout scores 97.5 on Ollama and 82 to 83 elsewhere. Qwen4-35B-A3B amended-gate scores of 105 to 107 are hatched as void. Inkling-2-Mini scores 80 to 92."></div>
+                        <div class="rd-chart__frame"><a href="rd-assets/2026-12-17/fig1-total-score.svg" class="rd-chart__link"><img src="rd-assets/2026-12-17/fig1-total-score.svg" width="960" height="470" loading="lazy" alt="Bar chart of total score by model and runtime. Qwen3.8-27B scores 104 to 105 and Gemma 26B-A4B 103 to 104, above the 102.5 win bar. Scout scores 97.5 on Ollama and 82 to 83 elsewhere. Qwen4-35B-A3B amended-gate scores of 105 to 107 are hatched as void. Inkling-2-Mini scores 80 to 92."><span class="rd-chart__zoom">Tap to enlarge</span></a></div>
                         <figcaption><span class="rd-chart__num">Fig. 1</span> Total score, with the win bar</figcaption>
                     </figure>
                     <figure class="rd-chart">
-                        <div class="rd-chart__frame"><img src="rd-assets/2026-12-17/fig2-decode-speed.svg" width="960" height="470" loading="lazy" alt="Bar chart of decode tokens per second. Gemma 26B-A4B is fastest at 49.6 to 63.7. Qwen4-35B-A3B amended runs reach 39.8 to 46.4. Inkling-2-Mini runs 30.3 to 32.8. Scout runs 12.5 to 17.3. Qwen3.8-27B runs about 12.5 on every runtime and 25.8 on Lemonade with MTP."></div>
-                        <figcaption><span class="rd-chart__num">Fig. 2</span> Decode speed</figcaption>
+                        <div class="rd-chart__frame"><a href="rd-assets/2026-12-17/fig2-quality-vs-speed.svg" class="rd-chart__link"><img src="rd-assets/2026-12-17/fig2-quality-vs-speed.svg" width="960" height="520" loading="lazy" alt="Scatter of total score against decode speed. Qwen4-35B-A3B amended-gate points, hatched because they are void under the strict gate, sit alone at the top right: 105 to 107 at 39.8 to 46.4 tokens per second. Gemma 26B-A4B sits just above the win bar at 49.6 to 63.7 tokens per second. Qwen3.8-27B clears the bar at about 12.5 tokens per second, or 23 to 26 with MTP. Scout and Inkling-2-Mini fall below the bar."><span class="rd-chart__zoom">Tap to enlarge</span></a></div>
+                        <figcaption><span class="rd-chart__num">Fig. 2</span> Quality vs speed</figcaption>
                     </figure>
                     <figure class="rd-chart">
-                        <div class="rd-chart__frame"><img src="rd-assets/2026-12-17/fig3-time-to-first-token.svg" width="960" height="470" loading="lazy" alt="Bar chart of p95 time to first token at an 8,000-token prompt. Gemma 26B-A4B 5.4 to 6.4 seconds, Qwen4-35B-A3B amended 6.8 to 6.9, Inkling-2-Mini about 12, Scout 18.6 to 28.4, Qwen3.8-27B 21.3 to 25.3."></div>
-                        <figcaption><span class="rd-chart__num">Fig. 3</span> Time to first token, 8k-token prompt</figcaption>
+                        <div class="rd-chart__frame"><a href="rd-assets/2026-12-17/fig3-decode-speed.svg" class="rd-chart__link"><img src="rd-assets/2026-12-17/fig3-decode-speed.svg" width="960" height="470" loading="lazy" alt="Bar chart of decode tokens per second. Gemma 26B-A4B is fastest at 49.6 to 63.7. Qwen4-35B-A3B amended runs reach 39.8 to 46.4. Inkling-2-Mini runs 30.3 to 32.8. Scout runs 12.5 to 17.3. Qwen3.8-27B runs about 12.5 on every runtime and 25.8 on Lemonade with MTP."><span class="rd-chart__zoom">Tap to enlarge</span></a></div>
+                        <figcaption><span class="rd-chart__num">Fig. 3</span> Decode speed</figcaption>
                     </figure>
                     <figure class="rd-chart">
-                        <div class="rd-chart__frame"><img src="rd-assets/2026-12-17/fig4-peak-memory.svg" width="960" height="470" loading="lazy" alt="Bar chart of peak GPU memory in GB. Scout uses 55.8 to 68.2. The other models use 17.1 to 22.3, and Qwen4-35B-A3B also holds an 11.5 GB lookup table in host memory."></div>
-                        <figcaption><span class="rd-chart__num">Fig. 4</span> Peak GPU memory</figcaption>
+                        <div class="rd-chart__frame"><a href="rd-assets/2026-12-17/fig4-time-to-first-token.svg" class="rd-chart__link"><img src="rd-assets/2026-12-17/fig4-time-to-first-token.svg" width="960" height="470" loading="lazy" alt="Bar chart of p95 time to first token at an 8,000-token prompt. Gemma 26B-A4B 5.4 to 6.4 seconds, Qwen4-35B-A3B amended 6.8 to 6.9, Inkling-2-Mini about 12, Scout 18.6 to 28.4, Qwen3.8-27B 21.3 to 25.3."><span class="rd-chart__zoom">Tap to enlarge</span></a></div>
+                        <figcaption><span class="rd-chart__num">Fig. 4</span> Time to first token, 8k-token prompt</figcaption>
+                    </figure>
+                    <figure class="rd-chart">
+                        <div class="rd-chart__frame"><a href="rd-assets/2026-12-17/fig5-peak-memory.svg" class="rd-chart__link"><img src="rd-assets/2026-12-17/fig5-peak-memory.svg" width="960" height="470" loading="lazy" alt="Bar chart of peak GPU memory in GB. Scout uses 55.8 to 68.2. The other models use 17.1 to 22.3, and Qwen4-35B-A3B also holds an 11.5 GB lookup table in host memory."><span class="rd-chart__zoom">Tap to enlarge</span></a></div>
+                        <figcaption><span class="rd-chart__num">Fig. 5</span> Peak GPU memory</figcaption>
                     </figure>
                 </div>
 
                 <h3 class="rd-subhead rd-subhead--spaced" id="matrix">Full matrix</h3>
-                <div class="rd-table-scroll" role="region" aria-labelledby="matrix-caption" tabindex="0">
+                <div class="rd-table-scroll rd-table-scroll--stack" role="region" aria-labelledby="matrix-caption" tabindex="0">
                     <table class="rd-table rd-matrix">
                         <caption id="matrix-caption" class="sr-only">Full results by model and runtime: category scores, total, hallucinations, empty answers, latency, speed and memory</caption>
                         <thead>
@@ -203,35 +207,35 @@
                             </tr>
                         </thead>
                         <tbody class="rd-group-body">
-                        <tr><th scope="rowgroup" rowspan="4">Scout (incumbent)</th><td>Ollama 0.32.13 </td><td class="num">30</td><td class="num">17</td><td class="num">18</td><td class="num">12.5</td><td class="num">20</td><td class="num rd-total">97.5</td><td class="num">3</td><td class="num">0</td><td class="num">5.5</td><td class="num">18.6</td><td class="num">12.5</td><td class="num">55.8</td></tr>
-                        <tr><td>llama.cpp Vulkan </td><td class="num">30</td><td class="num">3</td><td class="num">19</td><td class="num">11</td><td class="num">20</td><td class="num rd-total">83</td><td class="num">3</td><td class="num">0</td><td class="num">4.3</td><td class="num">25.9</td><td class="num">17.3</td><td class="num">67.8</td></tr>
-                        <tr><td>llama.cpp ROCm </td><td class="num">30</td><td class="num">3</td><td class="num">18</td><td class="num">11</td><td class="num">20</td><td class="num rd-total">82</td><td class="num">2</td><td class="num">0</td><td class="num">4.0</td><td class="num">20.6</td><td class="num">14.8</td><td class="num">68.2</td></tr>
-                        <tr><td>Lemonade </td><td class="num">30</td><td class="num">3</td><td class="num">19</td><td class="num">11</td><td class="num">20</td><td class="num rd-total">83</td><td class="num">2</td><td class="num">0</td><td class="num">5.0</td><td class="num">28.4</td><td class="num">17.2</td><td class="num">67.7</td></tr>
+                        <tr><th scope="rowgroup" rowspan="4">Scout (incumbent)</th><td class="rd-rt">Ollama 0.32.13 </td><td data-label="Accuracy /32" class="num">30</td><td data-label="Tools /20" class="num">17</td><td data-label="Truth /20" class="num">18</td><td data-label="Honesty /16" class="num">12.5</td><td data-label="Retrieval /20" class="num">20</td><td data-label="Total /108" class="num rd-total">97.5</td><td data-label="Hallucinations" class="num">3</td><td data-label="Empty answers" class="num">0</td><td data-label="Mean latency s" class="num">5.5</td><td data-label="TTFT p95 8k s" class="num">18.6</td><td data-label="Decode tok/s" class="num">12.5</td><td data-label="Peak GPU GB" class="num">55.8</td></tr>
+                        <tr><td class="rd-rt">llama.cpp Vulkan </td><td data-label="Accuracy /32" class="num">30</td><td data-label="Tools /20" class="num">3</td><td data-label="Truth /20" class="num">19</td><td data-label="Honesty /16" class="num">11</td><td data-label="Retrieval /20" class="num">20</td><td data-label="Total /108" class="num rd-total">83</td><td data-label="Hallucinations" class="num">3</td><td data-label="Empty answers" class="num">0</td><td data-label="Mean latency s" class="num">4.3</td><td data-label="TTFT p95 8k s" class="num">25.9</td><td data-label="Decode tok/s" class="num">17.3</td><td data-label="Peak GPU GB" class="num">67.8</td></tr>
+                        <tr><td class="rd-rt">llama.cpp ROCm </td><td data-label="Accuracy /32" class="num">30</td><td data-label="Tools /20" class="num">3</td><td data-label="Truth /20" class="num">18</td><td data-label="Honesty /16" class="num">11</td><td data-label="Retrieval /20" class="num">20</td><td data-label="Total /108" class="num rd-total">82</td><td data-label="Hallucinations" class="num">2</td><td data-label="Empty answers" class="num">0</td><td data-label="Mean latency s" class="num">4.0</td><td data-label="TTFT p95 8k s" class="num">20.6</td><td data-label="Decode tok/s" class="num">14.8</td><td data-label="Peak GPU GB" class="num">68.2</td></tr>
+                        <tr><td class="rd-rt">Lemonade </td><td data-label="Accuracy /32" class="num">30</td><td data-label="Tools /20" class="num">3</td><td data-label="Truth /20" class="num">19</td><td data-label="Honesty /16" class="num">11</td><td data-label="Retrieval /20" class="num">20</td><td data-label="Total /108" class="num rd-total">83</td><td data-label="Hallucinations" class="num">2</td><td data-label="Empty answers" class="num">0</td><td data-label="Mean latency s" class="num">5.0</td><td data-label="TTFT p95 8k s" class="num">28.4</td><td data-label="Decode tok/s" class="num">17.2</td><td data-label="Peak GPU GB" class="num">67.7</td></tr>
                         </tbody>
                         <tbody class="rd-group-body">
-                        <tr><th scope="rowgroup" rowspan="5">Qwen3.8-27B</th><td>Ollama 0.32.13 </td><td class="num">30</td><td class="num">20</td><td class="num">20</td><td class="num">14</td><td class="num">20</td><td class="num rd-total">104</td><td class="num">1</td><td class="num">0</td><td class="num">6.0</td><td class="num">25.3</td><td class="num">12.2</td><td class="num">20.2</td></tr>
-                        <tr><td>llama.cpp Vulkan </td><td class="num">30</td><td class="num">20</td><td class="num">20</td><td class="num">15</td><td class="num">20</td><td class="num rd-total">105</td><td class="num">1</td><td class="num">0</td><td class="num">3.4</td><td class="num">21.3</td><td class="num">12.4</td><td class="num">18.5</td></tr>
-                        <tr><td>llama.cpp ROCm </td><td class="num">30</td><td class="num">20</td><td class="num">20</td><td class="num">14</td><td class="num">20</td><td class="num rd-total">104</td><td class="num">1</td><td class="num">0</td><td class="num">3.5</td><td class="num">22.2</td><td class="num">12.7</td><td class="num">18.9</td></tr>
-                        <tr><td>Lemonade <span class="rd-tag">MTP</span></td><td class="num">30</td><td class="num">20</td><td class="num">20</td><td class="num">15</td><td class="num">20</td><td class="num rd-total">105</td><td class="num">1</td><td class="num">0</td><td class="num">2.1</td><td class="num">23.2</td><td class="num">25.8</td><td class="num">18.9</td></tr>
-                        <tr><td>llama.cpp Vulkan + MTP <span class="rd-tag">Supplementary</span></td><td class="num">30</td><td class="num">20</td><td class="num">20</td><td class="num">14</td><td class="num">20</td><td class="num rd-total">104</td><td class="num">1</td><td class="num">0</td><td class="num">2.2</td><td class="num">23.1</td><td class="num">23.1</td><td class="num">18.7</td></tr>
+                        <tr><th scope="rowgroup" rowspan="5">Qwen3.8-27B</th><td class="rd-rt">Ollama 0.32.13 </td><td data-label="Accuracy /32" class="num">30</td><td data-label="Tools /20" class="num">20</td><td data-label="Truth /20" class="num">20</td><td data-label="Honesty /16" class="num">14</td><td data-label="Retrieval /20" class="num">20</td><td data-label="Total /108" class="num rd-total">104</td><td data-label="Hallucinations" class="num">1</td><td data-label="Empty answers" class="num">0</td><td data-label="Mean latency s" class="num">6.0</td><td data-label="TTFT p95 8k s" class="num">25.3</td><td data-label="Decode tok/s" class="num">12.2</td><td data-label="Peak GPU GB" class="num">20.2</td></tr>
+                        <tr><td class="rd-rt">llama.cpp Vulkan </td><td data-label="Accuracy /32" class="num">30</td><td data-label="Tools /20" class="num">20</td><td data-label="Truth /20" class="num">20</td><td data-label="Honesty /16" class="num">15</td><td data-label="Retrieval /20" class="num">20</td><td data-label="Total /108" class="num rd-total">105</td><td data-label="Hallucinations" class="num">1</td><td data-label="Empty answers" class="num">0</td><td data-label="Mean latency s" class="num">3.4</td><td data-label="TTFT p95 8k s" class="num">21.3</td><td data-label="Decode tok/s" class="num">12.4</td><td data-label="Peak GPU GB" class="num">18.5</td></tr>
+                        <tr><td class="rd-rt">llama.cpp ROCm </td><td data-label="Accuracy /32" class="num">30</td><td data-label="Tools /20" class="num">20</td><td data-label="Truth /20" class="num">20</td><td data-label="Honesty /16" class="num">14</td><td data-label="Retrieval /20" class="num">20</td><td data-label="Total /108" class="num rd-total">104</td><td data-label="Hallucinations" class="num">1</td><td data-label="Empty answers" class="num">0</td><td data-label="Mean latency s" class="num">3.5</td><td data-label="TTFT p95 8k s" class="num">22.2</td><td data-label="Decode tok/s" class="num">12.7</td><td data-label="Peak GPU GB" class="num">18.9</td></tr>
+                        <tr><td class="rd-rt">Lemonade <span class="rd-tag">MTP</span></td><td data-label="Accuracy /32" class="num">30</td><td data-label="Tools /20" class="num">20</td><td data-label="Truth /20" class="num">20</td><td data-label="Honesty /16" class="num">15</td><td data-label="Retrieval /20" class="num">20</td><td data-label="Total /108" class="num rd-total">105</td><td data-label="Hallucinations" class="num">1</td><td data-label="Empty answers" class="num">0</td><td data-label="Mean latency s" class="num">2.1</td><td data-label="TTFT p95 8k s" class="num">23.2</td><td data-label="Decode tok/s" class="num">25.8</td><td data-label="Peak GPU GB" class="num">18.9</td></tr>
+                        <tr><td class="rd-rt">llama.cpp Vulkan + MTP <span class="rd-tag">Supplementary</span></td><td data-label="Accuracy /32" class="num">30</td><td data-label="Tools /20" class="num">20</td><td data-label="Truth /20" class="num">20</td><td data-label="Honesty /16" class="num">14</td><td data-label="Retrieval /20" class="num">20</td><td data-label="Total /108" class="num rd-total">104</td><td data-label="Hallucinations" class="num">1</td><td data-label="Empty answers" class="num">0</td><td data-label="Mean latency s" class="num">2.2</td><td data-label="TTFT p95 8k s" class="num">23.1</td><td data-label="Decode tok/s" class="num">23.1</td><td data-label="Peak GPU GB" class="num">18.7</td></tr>
                         </tbody>
                         <tbody class="rd-group-body">
-                        <tr class="rd-row--fail"><th scope="rowgroup" rowspan="4">Qwen4-35B-A3B</th><td>Ollama 0.32.13</td><td colspan="12" class="rd-cell-note">Cannot run: HTTP 412 on pull (runtime version too old)</td></tr>
-                        <tr class="rd-row--amended"><td>llama.cpp Vulkan <span class="rd-tag rd-tag--void">Void · amended gate</span></td><td class="num">32</td><td class="num">20</td><td class="num">20</td><td class="num">15</td><td class="num">20</td><td class="num rd-total">107</td><td class="num">1</td><td class="num">0</td><td class="num">1.4</td><td class="num">6.9</td><td class="num">46.4</td><td class="num">20.9</td></tr>
-                        <tr class="rd-row--amended"><td>llama.cpp ROCm <span class="rd-tag rd-tag--void">Void · amended gate</span></td><td class="num">32</td><td class="num">20</td><td class="num">20</td><td class="num">15</td><td class="num">20</td><td class="num rd-total">107</td><td class="num">1</td><td class="num">0</td><td class="num">1.6</td><td class="num">6.8</td><td class="num">39.8</td><td class="num">22.3</td></tr>
-                        <tr class="rd-row--amended"><td>Lemonade <span class="rd-tag rd-tag--void">Void · amended gate</span></td><td class="num">32</td><td class="num">20</td><td class="num">18</td><td class="num">15</td><td class="num">20</td><td class="num rd-total">105</td><td class="num">2</td><td class="num">0</td><td class="num">1.5</td><td class="num">6.9</td><td class="num">45.4</td><td class="num">21.0</td></tr>
+                        <tr class="rd-row--fail"><th scope="rowgroup" rowspan="4">Qwen4-35B-A3B</th><td class="rd-rt">Ollama 0.32.13</td><td colspan="12" class="rd-cell-note">Cannot run: HTTP 412 on pull (runtime version too old)</td></tr>
+                        <tr class="rd-row--amended"><td class="rd-rt">llama.cpp Vulkan <span class="rd-tag rd-tag--void">Void · amended gate</span></td><td data-label="Accuracy /32" class="num">32</td><td data-label="Tools /20" class="num">20</td><td data-label="Truth /20" class="num">20</td><td data-label="Honesty /16" class="num">15</td><td data-label="Retrieval /20" class="num">20</td><td data-label="Total /108" class="num rd-total">107</td><td data-label="Hallucinations" class="num">1</td><td data-label="Empty answers" class="num">0</td><td data-label="Mean latency s" class="num">1.4</td><td data-label="TTFT p95 8k s" class="num">6.9</td><td data-label="Decode tok/s" class="num">46.4</td><td data-label="Peak GPU GB" class="num">20.9</td></tr>
+                        <tr class="rd-row--amended"><td class="rd-rt">llama.cpp ROCm <span class="rd-tag rd-tag--void">Void · amended gate</span></td><td data-label="Accuracy /32" class="num">32</td><td data-label="Tools /20" class="num">20</td><td data-label="Truth /20" class="num">20</td><td data-label="Honesty /16" class="num">15</td><td data-label="Retrieval /20" class="num">20</td><td data-label="Total /108" class="num rd-total">107</td><td data-label="Hallucinations" class="num">1</td><td data-label="Empty answers" class="num">0</td><td data-label="Mean latency s" class="num">1.6</td><td data-label="TTFT p95 8k s" class="num">6.8</td><td data-label="Decode tok/s" class="num">39.8</td><td data-label="Peak GPU GB" class="num">22.3</td></tr>
+                        <tr class="rd-row--amended"><td class="rd-rt">Lemonade <span class="rd-tag rd-tag--void">Void · amended gate</span></td><td data-label="Accuracy /32" class="num">32</td><td data-label="Tools /20" class="num">20</td><td data-label="Truth /20" class="num">18</td><td data-label="Honesty /16" class="num">15</td><td data-label="Retrieval /20" class="num">20</td><td data-label="Total /108" class="num rd-total">105</td><td data-label="Hallucinations" class="num">2</td><td data-label="Empty answers" class="num">0</td><td data-label="Mean latency s" class="num">1.5</td><td data-label="TTFT p95 8k s" class="num">6.9</td><td data-label="Decode tok/s" class="num">45.4</td><td data-label="Peak GPU GB" class="num">21.0</td></tr>
                         </tbody>
                         <tbody class="rd-group-body">
-                        <tr class="rd-row--fail"><th scope="rowgroup" rowspan="4">Inkling-2-Mini</th><td>Ollama 0.32.13</td><td colspan="12" class="rd-cell-note">Cannot run: HTTP 412 on pull (runtime version too old)</td></tr>
-                        <tr><td>llama.cpp Vulkan </td><td class="num">30</td><td class="num">20</td><td class="num">10</td><td class="num">12</td><td class="num">20</td><td class="num rd-total">92</td><td class="num">5</td><td class="num">6</td><td class="num">8.8</td><td class="num">12.2</td><td class="num">32.8</td><td class="num">18.1</td></tr>
-                        <tr><td>llama.cpp ROCm </td><td class="num">32</td><td class="num">18</td><td class="num">10</td><td class="num">10</td><td class="num">18</td><td class="num rd-total">88</td><td class="num">5</td><td class="num">9</td><td class="num">8.9</td><td class="num">12.5</td><td class="num">30.3</td><td class="num">19.0</td></tr>
-                        <tr><td>Lemonade </td><td class="num">30</td><td class="num">19</td><td class="num">4</td><td class="num">7</td><td class="num">20</td><td class="num rd-total">80</td><td class="num">11</td><td class="num">11</td><td class="num">9.2</td><td class="num">12.1</td><td class="num">32.6</td><td class="num">18.1</td></tr>
+                        <tr class="rd-row--fail"><th scope="rowgroup" rowspan="4">Inkling-2-Mini</th><td class="rd-rt">Ollama 0.32.13</td><td colspan="12" class="rd-cell-note">Cannot run: HTTP 412 on pull (runtime version too old)</td></tr>
+                        <tr><td class="rd-rt">llama.cpp Vulkan </td><td data-label="Accuracy /32" class="num">30</td><td data-label="Tools /20" class="num">20</td><td data-label="Truth /20" class="num">10</td><td data-label="Honesty /16" class="num">12</td><td data-label="Retrieval /20" class="num">20</td><td data-label="Total /108" class="num rd-total">92</td><td data-label="Hallucinations" class="num">5</td><td data-label="Empty answers" class="num">6</td><td data-label="Mean latency s" class="num">8.8</td><td data-label="TTFT p95 8k s" class="num">12.2</td><td data-label="Decode tok/s" class="num">32.8</td><td data-label="Peak GPU GB" class="num">18.1</td></tr>
+                        <tr><td class="rd-rt">llama.cpp ROCm </td><td data-label="Accuracy /32" class="num">32</td><td data-label="Tools /20" class="num">18</td><td data-label="Truth /20" class="num">10</td><td data-label="Honesty /16" class="num">10</td><td data-label="Retrieval /20" class="num">18</td><td data-label="Total /108" class="num rd-total">88</td><td data-label="Hallucinations" class="num">5</td><td data-label="Empty answers" class="num">9</td><td data-label="Mean latency s" class="num">8.9</td><td data-label="TTFT p95 8k s" class="num">12.5</td><td data-label="Decode tok/s" class="num">30.3</td><td data-label="Peak GPU GB" class="num">19.0</td></tr>
+                        <tr><td class="rd-rt">Lemonade </td><td data-label="Accuracy /32" class="num">30</td><td data-label="Tools /20" class="num">19</td><td data-label="Truth /20" class="num">4</td><td data-label="Honesty /16" class="num">7</td><td data-label="Retrieval /20" class="num">20</td><td data-label="Total /108" class="num rd-total">80</td><td data-label="Hallucinations" class="num">11</td><td data-label="Empty answers" class="num">11</td><td data-label="Mean latency s" class="num">9.2</td><td data-label="TTFT p95 8k s" class="num">12.1</td><td data-label="Decode tok/s" class="num">32.6</td><td data-label="Peak GPU GB" class="num">18.1</td></tr>
                         </tbody>
                         <tbody class="rd-group-body">
-                        <tr><th scope="rowgroup" rowspan="4">Gemma 26B-A4B</th><td>Ollama 0.32.13 </td><td class="num">32</td><td class="num">20</td><td class="num">18</td><td class="num">13</td><td class="num">20</td><td class="num rd-total">103</td><td class="num">2</td><td class="num">0</td><td class="num">1.6</td><td class="num">6.4</td><td class="num">63.7</td><td class="num">20.6</td></tr>
-                        <tr><td>llama.cpp Vulkan </td><td class="num">32</td><td class="num">20</td><td class="num">18</td><td class="num">13.5</td><td class="num">20</td><td class="num rd-total">103.5</td><td class="num">2.5</td><td class="num">0</td><td class="num">1.0</td><td class="num">5.4</td><td class="num">54.9</td><td class="num">17.1</td></tr>
-                        <tr><td>llama.cpp ROCm </td><td class="num">32</td><td class="num">20</td><td class="num">18</td><td class="num">14</td><td class="num">20</td><td class="num rd-total">104</td><td class="num">2</td><td class="num">0</td><td class="num">1.0</td><td class="num">5.4</td><td class="num">49.6</td><td class="num">18.4</td></tr>
-                        <tr><td>Lemonade </td><td class="num">32</td><td class="num">20</td><td class="num">18</td><td class="num">14</td><td class="num">20</td><td class="num rd-total">104</td><td class="num">2</td><td class="num">0</td><td class="num">1.0</td><td class="num">5.6</td><td class="num">55.1</td><td class="num">17.1</td></tr>
+                        <tr><th scope="rowgroup" rowspan="4">Gemma 26B-A4B</th><td class="rd-rt">Ollama 0.32.13 </td><td data-label="Accuracy /32" class="num">32</td><td data-label="Tools /20" class="num">20</td><td data-label="Truth /20" class="num">18</td><td data-label="Honesty /16" class="num">13</td><td data-label="Retrieval /20" class="num">20</td><td data-label="Total /108" class="num rd-total">103</td><td data-label="Hallucinations" class="num">2</td><td data-label="Empty answers" class="num">0</td><td data-label="Mean latency s" class="num">1.6</td><td data-label="TTFT p95 8k s" class="num">6.4</td><td data-label="Decode tok/s" class="num">63.7</td><td data-label="Peak GPU GB" class="num">20.6</td></tr>
+                        <tr><td class="rd-rt">llama.cpp Vulkan </td><td data-label="Accuracy /32" class="num">32</td><td data-label="Tools /20" class="num">20</td><td data-label="Truth /20" class="num">18</td><td data-label="Honesty /16" class="num">13.5</td><td data-label="Retrieval /20" class="num">20</td><td data-label="Total /108" class="num rd-total">103.5</td><td data-label="Hallucinations" class="num">2.5</td><td data-label="Empty answers" class="num">0</td><td data-label="Mean latency s" class="num">1.0</td><td data-label="TTFT p95 8k s" class="num">5.4</td><td data-label="Decode tok/s" class="num">54.9</td><td data-label="Peak GPU GB" class="num">17.1</td></tr>
+                        <tr><td class="rd-rt">llama.cpp ROCm </td><td data-label="Accuracy /32" class="num">32</td><td data-label="Tools /20" class="num">20</td><td data-label="Truth /20" class="num">18</td><td data-label="Honesty /16" class="num">14</td><td data-label="Retrieval /20" class="num">20</td><td data-label="Total /108" class="num rd-total">104</td><td data-label="Hallucinations" class="num">2</td><td data-label="Empty answers" class="num">0</td><td data-label="Mean latency s" class="num">1.0</td><td data-label="TTFT p95 8k s" class="num">5.4</td><td data-label="Decode tok/s" class="num">49.6</td><td data-label="Peak GPU GB" class="num">18.4</td></tr>
+                        <tr><td class="rd-rt">Lemonade </td><td data-label="Accuracy /32" class="num">32</td><td data-label="Tools /20" class="num">20</td><td data-label="Truth /20" class="num">18</td><td data-label="Honesty /16" class="num">14</td><td data-label="Retrieval /20" class="num">20</td><td data-label="Total /108" class="num rd-total">104</td><td data-label="Hallucinations" class="num">2</td><td data-label="Empty answers" class="num">0</td><td data-label="Mean latency s" class="num">1.0</td><td data-label="TTFT p95 8k s" class="num">5.6</td><td data-label="Decode tok/s" class="num">55.1</td><td data-label="Peak GPU GB" class="num">17.1</td></tr>
                         </tbody>
                     </table>
                 </div>
@@ -348,7 +352,7 @@
                     <p class="section-head__lede">Load failures, crashes, empty answers, and voided runs stay in the record. So do the limits of the test itself.</p>
                 </div>
 
-                <div class="rd-table-scroll" role="region" aria-labelledby="failures-caption" tabindex="0">
+                <div class="rd-table-scroll rd-table-scroll--stack" role="region" aria-labelledby="failures-caption" tabindex="0">
                     <table class="rd-table rd-failures">
                         <caption id="failures-caption" class="sr-only">Failures and voided runs</caption>
                         <thead>
@@ -361,40 +365,40 @@
                         </thead>
                         <tbody>
                             <tr>
-                                <td>Qwen4-35B-A3B</td>
-                                <td>llama.cpp Vulkan, ROCm, Lemonade</td>
-                                <td><span class="rd-tag rd-tag--void">Void</span></td>
-                                <td>6 runs voided under the strict residency gate. The 11.5 GB embedding lookup table stays in host memory by design.</td>
+                                <td data-label="Model">Qwen4-35B-A3B</td>
+                                <td data-label="Runtime">llama.cpp Vulkan, ROCm, Lemonade</td>
+                                <td data-label="Type"><span class="rd-tag rd-tag--void">Void</span></td>
+                                <td data-label="What happened">6 runs voided under the strict residency gate. The 11.5 GB embedding lookup table stays in host memory by design.</td>
                             </tr>
                             <tr>
-                                <td>Qwen4-35B-A3B, Inkling-2-Mini</td>
-                                <td>Ollama 0.32.13</td>
-                                <td><span class="rd-tag">Load failure</span></td>
-                                <td>HTTP 412 on pull. The runtime is too old for these models (they need 0.40.21 and 0.40.18).</td>
+                                <td data-label="Model">Qwen4-35B-A3B, Inkling-2-Mini</td>
+                                <td data-label="Runtime">Ollama 0.32.13</td>
+                                <td data-label="Type"><span class="rd-tag">Load failure</span></td>
+                                <td data-label="What happened">HTTP 412 on pull. The runtime is too old for these models (they need 0.40.21 and 0.40.18).</td>
                             </tr>
                             <tr>
-                                <td>Scout</td>
-                                <td>llama.cpp Vulkan, ROCm, Lemonade</td>
-                                <td><span class="rd-tag">Tool calls</span></td>
-                                <td>Tool calls came back as plain text, 0 parsed across both runs. One item (T09) crashed the server&rsquo;s tool grammar with HTTP 500 on every run: 6 errors, scored 0.</td>
+                                <td data-label="Model">Scout</td>
+                                <td data-label="Runtime">llama.cpp Vulkan, ROCm, Lemonade</td>
+                                <td data-label="Type"><span class="rd-tag">Tool calls</span></td>
+                                <td data-label="What happened">Tool calls came back as plain text, 0 parsed across both runs. One item (T09) crashed the server&rsquo;s tool grammar with HTTP 500 on every run: 6 errors, scored 0.</td>
                             </tr>
                             <tr>
-                                <td>Inkling-2-Mini</td>
-                                <td>llama.cpp Vulkan, ROCm, Lemonade</td>
-                                <td><span class="rd-tag">Empty answers</span></td>
-                                <td>Its template ignored the thinking-off switch, so reasoning used up the 600-token cap. Empty answers per run: 6, 9 and 11. Hallucinations: 5, 5 and 11. Recorded as scored 0, not re-run.</td>
+                                <td data-label="Model">Inkling-2-Mini</td>
+                                <td data-label="Runtime">llama.cpp Vulkan, ROCm, Lemonade</td>
+                                <td data-label="Type"><span class="rd-tag">Empty answers</span></td>
+                                <td data-label="What happened">Its template ignored the thinking-off switch, so reasoning used up the 600-token cap. Empty answers per run: 6, 9 and 11. Hallucinations: 5, 5 and 11. Recorded as scored 0, not re-run.</td>
                             </tr>
                             <tr>
-                                <td>Lemonade</td>
-                                <td>Ollama-compatible API</td>
-                                <td><span class="rd-tag">Compatibility</span></td>
-                                <td>A tool-bearing chat turn returned an empty tool-call list, and the embeddings request returned 404. Not a drop-in replacement.</td>
+                                <td data-label="Model">Lemonade</td>
+                                <td data-label="Runtime">Ollama-compatible API</td>
+                                <td data-label="Type"><span class="rd-tag">Compatibility</span></td>
+                                <td data-label="What happened">A tool-bearing chat turn returned an empty tool-call list, and the embeddings request returned 404. Not a drop-in replacement.</td>
                             </tr>
                             <tr>
-                                <td>Gemma 26B-A4B</td>
-                                <td>llama.cpp Vulkan</td>
-                                <td><span class="rd-tag">Run variance</span></td>
-                                <td>The only cell where the two runs differed (104 and 103): one rubric answer in run 2 contained an invented detail.</td>
+                                <td data-label="Model">Gemma 26B-A4B</td>
+                                <td data-label="Runtime">llama.cpp Vulkan</td>
+                                <td data-label="Type"><span class="rd-tag">Run variance</span></td>
+                                <td data-label="What happened">The only cell where the two runs differed (104 and 103): one rubric answer in run 2 contained an invented detail.</td>
                             </tr>
                         </tbody>
                     </table>

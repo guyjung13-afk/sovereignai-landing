@@ -7,7 +7,7 @@
 <pattern id="h00a888" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="7" height="7" fill="#00a888" fill-opacity="0.35"/><rect width="3" height="7" fill="#00a888"/></pattern>
 <pattern id="hostfill" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(135)"><rect width="6" height="6" fill="#0B0E13"/><rect width="1.5" height="6" fill="#8A96A5"/></pattern>
 </defs>
-<g font-family="Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif">
+<rect id="bg" width="100%" height="100%" fill="#0B0E13"/><g font-family="Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif">
 <line x1="64" x2="864" y1="374.0" y2="374.0" stroke="#2A323D" stroke-width="1"/>
 <text x="54" y="378.0" text-anchor="end" font-size="12" fill="#8A96A5">0</text>
 <line x1="64" x2="864" y1="329.7" y2="329.7" stroke="#1C222B" stroke-width="1"/>

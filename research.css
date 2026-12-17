@@ -451,3 +451,73 @@
 .rd-matrix .rd-tag { display: table; margin: 0.3rem 0 0; }
 .rd-matrix thead th { letter-spacing: 0.06em; }
 .rd-matrix th, .rd-matrix td { padding-left: 0.6rem; padding-right: 0.6rem; }
+
+/* Phones: stack the three main tables into cards so every number is visible without sideways scroll */
+@media (max-width: 767px) {
+    .rd-table-scroll--stack { overflow: visible; }
+    .rd-table-scroll--stack table,
+    .rd-table-scroll--stack tbody,
+    .rd-table-scroll--stack caption { display: block; width: 100%; }
+    .rd-table-scroll--stack thead {
+        position: absolute; width: 1px; height: 1px; overflow: hidden;
+        clip: rect(0, 0, 0, 0); white-space: nowrap;
+    }
+    .rd-table-scroll--stack td[data-label]::before {
+        content: attr(data-label);
+        display: block;
+        font-family: var(--font-mono);
+        font-size: 0.75rem;
+        letter-spacing: 0.04em;
+        color: var(--text-muted);
+        margin-bottom: 0.15rem;
+        white-space: normal;
+    }
+    .rd-table-scroll--stack th, .rd-table-scroll--stack td { border-bottom: 0; }
+
+    /* Headline: one card per model, runtimes in a 2-column grid */
+    .rd-headline tr {
+        display: grid; grid-template-columns: 1fr 1fr; gap: 0.9rem 1rem;
+        padding: 1.1rem 1rem; border-top: 1px solid var(--line);
+    }
+    .rd-headline tbody th[scope="row"] { grid-column: 1 / -1; padding: 0; font-size: 1.05rem; }
+    .rd-headline td { display: block; padding: 0; white-space: normal; }
+    .rd-headline .rd-amended-col { border-left: 0; }
+    .rd-headline .rd-dim { display: none; }
+    .rd-headline .rd-amended { grid-column: 1 / -1; padding: 0.75rem; border: 1px dashed rgba(212, 175, 55, 0.45); border-radius: 0.6rem; }
+    .rd-headline .rd-void span { white-space: normal; letter-spacing: 0.04em; }
+
+    /* Full matrix: model heading, then one card per runtime with a 3-column grid of values */
+    .rd-matrix tr {
+        display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.7rem 0.75rem;
+        padding: 1rem; border-top: 1px solid var(--line);
+    }
+    .rd-matrix tbody th[scope="rowgroup"] {
+        grid-column: 1 / -1; margin: -1rem -1rem 0.25rem; padding: 0.85rem 1rem;
+        background: var(--surface-raised); font-size: 1.05rem; border-bottom: 1px solid var(--line-strong);
+    }
+    .rd-matrix .rd-group-body + .rd-group-body tr:first-child > * { border-top: 0; }
+    .rd-matrix td { display: block; padding: 0; text-align: left; white-space: normal; }
+    .rd-matrix td.num { text-align: left; font-size: 1rem; color: #F4F4F4; }
+    .rd-matrix td.rd-rt, .rd-matrix td.rd-cell-note { grid-column: 1 / -1; font-weight: 600; color: #F4F4F4; }
+    .rd-matrix td.rd-cell-note { font-weight: 400; color: var(--text-muted); }
+    .rd-matrix .rd-tag { display: inline-block; margin: 0 0 0 0.4rem; }
+    .rd-row--amended { background: repeating-linear-gradient(135deg, rgba(212, 175, 55, 0.07) 0 6px, transparent 6px 12px); }
+    .rd-row--amended td { background: none; }
+
+    /* Failures: one card per failure */
+    .rd-failures tr { display: block; padding: 1rem; border-top: 1px solid var(--line); }
+    .rd-failures td { display: block; padding: 0 0 0.6rem; min-width: 0; }
+    .rd-failures td:last-child { min-width: 0; padding-bottom: 0; }
+    .rd-failures td[data-label="Model"] { font-weight: 600; color: #F4F4F4; font-size: 1.05rem; }
+    .rd-failures td[data-label="Model"]::before { display: none; }
+}
+.rd-chart__link { display: block; position: relative; }
+.rd-chart__link:focus-visible { outline: 2px solid rgba(212, 175, 55, 0.45); outline-offset: 3px; }
+.rd-chart__zoom { display: none; }
+@media (max-width: 767px) {
+    .rd-chart__zoom {
+        display: inline-block; position: absolute; right: 0.25rem; bottom: 0.25rem;
+        padding: 0.2rem 0.5rem; border: 1px solid var(--line-strong); border-radius: 0.4rem;
+        background: rgba(5, 7, 10, 0.85); font-family: var(--font-mono); font-size: 0.75rem; color: var(--steel);
+    }
+}
