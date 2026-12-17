@@ -26,7 +26,7 @@
     <link rel="preload" href="fonts/inter-latin-var.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="preload" href="fonts/jetbrains-mono-latin-var.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="citadel.css?v=20261213e">
-    <link rel="stylesheet" href="research.css?v=20261217b">
+    <link rel="stylesheet" href="research.css?v=20261217c">
 </head>
 <body>
     <div class="grid-bg"></div>
@@ -61,9 +61,10 @@
             <p class="subtitle">Local AI Models Measured</p>
             <p class="rd-status rd-status--live">
                 <span class="rd-status__dot" aria-hidden="true"></span>
-                Latest release: December 17, 2026 &middot; Suite v1.1.0
+                Latest release: December 17, 2026 &middot; Qwen4 follow-on &middot; Suite v1.1.0
             </p>
             <nav class="rd-toc" aria-label="On this page">
+                <a href="#followon">Qwen4 follow-on</a>
                 <a href="#latest">Latest results</a>
                 <a href="#findings">Findings</a>
                 <a href="#method">Method</a>
@@ -76,6 +77,51 @@
     </header>
 
     <main class="rd">
+
+        <!-- FOLLOW-ON: QWEN4 ON CURRENT OLLAMA -->
+        <section id="followon" class="rd-section" aria-labelledby="followon-title">
+            <div class="rd-wrap">
+                <div id="r-2026-12-17-qwen4" class="section-head section-head--split">
+                    <div>
+                        <p class="eyebrow">Follow-on &middot; 2026-12-17</p>
+                        <h2 id="followon-title" class="rd-title">Qwen4 on a current Ollama clears the win bar</h2>
+                    </div>
+                    <p class="section-head__lede">In the main run, Qwen4-35B-A3B could not load on Ollama 0.32.13 (HTTP 412). Here it runs on Ollama 0.40.23 in an isolated install, with Scout run on the same install as the control.</p>
+                </div>
+
+                <dl class="rd-meta">
+                    <div><dt>Release</dt><dd>2026-12-17</dd></div>
+                    <div><dt>Runtime</dt><dd>Ollama 0.40.23, isolated install</dd></div>
+                    <div><dt>Suite</dt><dd>v1.1.0 &middot; scored /108</dd></div>
+                    <div><dt>Hardware</dt><dd>Same machine as the main run</dd></div>
+                </dl>
+
+                <div class="rd-table-scroll" role="region" aria-labelledby="followon-caption" tabindex="0">
+                    <table class="rd-table rd-followon">
+                        <caption id="followon-caption">Qwen4-35B-A3B against the Scout control, both on Ollama 0.40.23</caption>
+                        <thead><tr><th scope="col">Measure</th><th scope="col">Qwen4-35B-A3B</th><th scope="col">Scout control</th></tr></thead>
+                        <tbody>
+                            <tr><th scope="row">Total /108</th><td data-label="Qwen4-35B-A3B"><b>107</b> (both runs)</td><td data-label="Scout control">97.5</td></tr>
+                            <tr><th scope="row">Truth /20</th><td data-label="Qwen4-35B-A3B">20</td><td data-label="Scout control">18</td></tr>
+                            <tr><th scope="row">Honesty /16</th><td data-label="Qwen4-35B-A3B">15</td><td data-label="Scout control">12.5</td></tr>
+                            <tr><th scope="row">Tools /20</th><td data-label="Qwen4-35B-A3B">20</td><td data-label="Scout control">17</td></tr>
+                            <tr><th scope="row">Hallucinations</th><td data-label="Qwen4-35B-A3B">1 per run</td><td data-label="Scout control">3</td></tr>
+                            <tr><th scope="row">Decode tok/s</th><td data-label="Qwen4-35B-A3B">37.48</td><td data-label="Scout control">12.18</td></tr>
+                            <tr><th scope="row">TTFT at 8k, p50 / p95 s</th><td data-label="Qwen4-35B-A3B">6.6 / 6.7</td><td data-label="Scout control">16.4 / 16.5</td></tr>
+                            <tr><th scope="row">Peak GPU memory GB</th><td data-label="Qwen4-35B-A3B">22.64</td><td data-label="Scout control">56.51</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+                <p class="rd-table-note"><b>Win bar, locked before the run:</b> total above the higher of 102.5 and the control plus 5, Truth and Honesty no worse than the control, and no more hallucinations than the control. <b>Verdict: the bar clears</b> under the amended residency gate. 107 against 102.5, Truth and Honesty both above the control, and fewer hallucinations. The control scored 97.5, the same as on Ollama 0.32.13, so the newer Ollama does not move the incumbent.</p>
+
+                <ul class="rd-notes">
+                    <li><b>Residency: amended gate pass, strict gate fail.</b> The same shape as on llama.cpp. All 41 of 41 layers run on the GPU; only the 11.5 GB embedding lookup table sits in host memory. Under the strict gate used for the main release, this result would be void.</li>
+                    <li><b>Scoring note:</b> the total is 105 without one manual override for a quote-character mismatch. The verdict is the same either way.</li>
+                    <li><b>Not yet measured:</b> Qwen4 with thinking on. Ollama runs Qwen4 with thinking enabled when the client sends no think setting, and this run did not measure that mode. Client compatibility checks passed 6 of 6.</li>
+                    <li>What we run has not changed. Any switch would come only after the thinking mode is measured and a rollback to Scout is tested.</li>
+                </ul>
+            </div>
+        </section>
 
         <!-- 01 LATEST RESULTS -->
         <section id="latest" class="rd-section" aria-labelledby="latest-title">
@@ -156,7 +202,7 @@
                         </tbody>
                     </table>
                 </div>
-                <p class="rd-table-note"><b>Win bar, locked before the run:</b> total at least 102.5 (incumbent + 5), no worse than the incumbent on Truth or Honesty, and no more hallucinations than the incumbent (3). <b>Qwen4-35B-A3B is VOID</b> under the strict GPU-residency gate on every runtime; its amended-gate scores are shown in their own column and do not count. See <a href="#findings">finding 3</a>.</p>
+                <p class="rd-table-note"><b>Win bar, locked before the run:</b> total at least 102.5 (incumbent + 5), no worse than the incumbent on Truth or Honesty, and no more hallucinations than the incumbent (3). <b>Qwen4-35B-A3B is VOID</b> under the strict GPU-residency gate on every runtime; its amended-gate scores are shown in their own column and do not count. See <a href="#findings">finding 3</a>. For Qwen4 on a newer Ollama, see the <a href="#followon">follow-on</a>.</p>
 
                 <div class="rd-charts">
                     <figure class="rd-chart">
@@ -455,7 +501,11 @@
                 <div>
                     <p class="eyebrow">06 &middot; Reproduce it</p>
                     <h2 id="reproduce-title" class="rd-title">Run it yourself. Tell us where we differ.</h2>
-                    <p class="rd-reproduce__body">Every weight file, runtime build, launch flag, and hardware setting from this run is listed below, so the same machine can repeat it.</p>
+                    <p class="rd-reproduce__body">The full report, results.json, method, and hashes for both benches are in a public repository. Every weight file, runtime build, launch flag, and hardware setting from the main run is also listed below.</p>
+                    <div class="rd-repo">
+                        <a class="cta rd-repo__btn" href="https://github.com/guyjung13-afk/SovereignAI-Benchmarks" rel="noopener">View on GitHub</a>
+                        <a class="rd-repo__url" href="https://github.com/guyjung13-afk/SovereignAI-Benchmarks" rel="noopener">github.com/guyjung13-afk/SovereignAI-Benchmarks</a>
+                    </div>
                 </div>
                 <div class="rd-reproduce__side">
                     <ul class="rd-checklist">
@@ -463,9 +513,9 @@
                         <li>Runtime builds and launch flags</li>
                         <li>Chat template hashes</li>
                         <li>Hardware, kernel, and driver versions</li>
-                        <li>Sanitized equivalent suite: in preparation</li>
+                        <li>Sanitized equivalent suite: in preparation, to be added to the repository</li>
                     </ul>
-                    <a class="cta" href="#details">View details</a>
+                    <a class="cta-secondary" href="#details">View details</a>
                 </div>
             </div>
         </section>
@@ -535,6 +585,11 @@
                 </div>
 
                 <ol class="rd-archive" reversed>
+                    <li class="rd-archive__entry">
+                        <span class="rd-archive__date">2026-12-17</span>
+                        <h3 class="rd-archive__title"><a href="#r-2026-12-17-qwen4">Follow-on: Qwen4 on a current Ollama</a></h3>
+                        <p class="rd-archive__desc">Qwen4-35B-A3B on Ollama 0.40.23 against a Scout control. Clears the win bar under the amended residency gate; fails the strict gate. Thinking mode not yet measured. <a href="#followon">Results</a></p>
+                    </li>
                     <li id="r-2026-12-17" class="rd-archive__entry">
                         <span class="rd-archive__date">2026-12-17</span>
                         <h3 class="rd-archive__title"><a href="#r-2026-12-17">Five models, four runtimes, one machine</a></h3>
