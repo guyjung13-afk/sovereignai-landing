@@ -521,3 +521,12 @@
         background: rgba(5, 7, 10, 0.85); font-family: var(--font-mono); font-size: 0.75rem; color: var(--steel);
     }
 }
+
+/* Follow-on table and repo link */
+.rd-followon { min-width: 0; }
+.rd-followon th[scope="row"] { color: var(--steel); font-weight: 500; text-align: left; white-space: nowrap; }
+.rd-followon td { color: #F4F4F4; }
+.rd-followon td b { color: var(--gold); font-weight: 600; }
+.rd-repo { margin-top: 1.75rem; display: flex; flex-wrap: wrap; align-items: center; gap: 1rem 1.5rem; }
+.rd-repo__url { color: var(--steel); font-size: 0.875rem; text-decoration: underline; text-underline-offset: 3px; word-break: break-all; }
+.rd-repo__url:hover { color: var(--gold); }

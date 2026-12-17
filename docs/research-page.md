@@ -50,5 +50,8 @@ Archive entry template (the `id` is the permanent deep link, e.g. `/research#r-2
   `noindex` removed, page added to `sitemap.xml`. Charts are SVGs in `rd-assets/2026-12-17/`, drawn from the
   report's full matrix (no hand-typed values). The "View details" button points to the on-page `#details`
   section; swap its `href` if a public repository opens later.
+- **2026-12-17** (follow-on): `#followon` section above Latest results for Qwen4-35B-A3B on Ollama 0.40.23
+  with a Scout control; archive entry anchored `#r-2026-12-17-qwen4`. Reproduce it now leads with a
+  "View on GitHub" button to the public benchmark repository; "View details" is the secondary button.
 - For the next release: add a new `rd-assets/<date>/` folder, replace the Latest results tables and charts,
   and add an archive entry above the previous one. Keep earlier releases reachable by their `#r-<date>` anchor.
