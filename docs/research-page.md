@@ -43,3 +43,12 @@ Archive entry template (the `id` is the permanent deep link, e.g. `/research#r-2
 3. If it goes in the home page nav: add `<a href="research">Research</a>` to `.nav-links` in `index.html`
    (and `manifesto.html`, `privacy.html`, `terms.html`, `404.html` if they should match). One line per page.
 4. Bump `research.css?v=` when the stylesheet changes.
+
+## Release log
+
+- **2026-12-17** (first release): page populated from the final bench report. Nav link added on every page,
+  `noindex` removed, page added to `sitemap.xml`. Charts are SVGs in `rd-assets/2026-12-17/`, drawn from the
+  report's full matrix (no hand-typed values). The "View details" button points to the on-page `#details`
+  section; swap its `href` if a public repository opens later.
+- For the next release: add a new `rd-assets/<date>/` folder, replace the Latest results tables and charts,
+  and add an archive entry above the previous one. Keep earlier releases reachable by their `#r-<date>` anchor.
