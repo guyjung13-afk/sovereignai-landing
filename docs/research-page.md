@@ -53,5 +53,11 @@ Archive entry template (the `id` is the permanent deep link, e.g. `/research#r-2
 - **2026-12-17** (follow-on): `#followon` section above Latest results for Qwen4-35B-A3B on Ollama 0.40.23
   with a Scout control; archive entry anchored `#r-2026-12-17-qwen4`. Reproduce it now leads with a
   "View on GitHub" button to the public benchmark repository; "View details" is the secondary button.
+- **2026-12-20** (coder-seat benchmark): new dated section `#r-2026-12-20-coder-seat` at the top of `<main>`,
+  above the follow-on. Four coding models measured while resident Qwen4-35B-A3B stayed loaded. Charts are the
+  release's own PNGs in `rd-assets/2026-12-20/` (kept as the tap-to-enlarge targets) with 1600 px WebP copies
+  shown inline. The scrubbed dataset `results-public.json` is self-hosted next to them and linked from the
+  section's transparency block. The 2026-12-17 "Latest results" section is relabeled "Agent-suite results";
+  its `#latest` anchor is unchanged.
 - For the next release: add a new `rd-assets/<date>/` folder, replace the Latest results tables and charts,
   and add an archive entry above the previous one. Keep earlier releases reachable by their `#r-<date>` anchor.
