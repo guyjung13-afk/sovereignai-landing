@@ -1,0 +1,323 @@
+{
+  "dataset": "SovereignAI R&D - 4-model local coder-seat benchmark (public, scrubbed)",
+  "bench_id": "coder-bench-2026-12-18",
+  "bench_window": "2026-12-18 evening to 2026-12-19 01:36 CST (America/Chicago)",
+  "completed_utc": "2026-12-19T07:36:08.643Z",
+  "published": "2026-12-20",
+  "scope": "Rank-and-recommend only. No live model change was made as part of this benchmark.",
+  "hardware": "Single Minisforum MS-S1 Max workstation (AMD Ryzen AI Max+ 395 / Strix Halo, 128 GB unified memory)",
+  "resident_model": {
+    "label": "Resident Qwen4-35B-A3B",
+    "description": "Our always-on resident chat model, kept loaded in unified memory for the whole benchmark",
+    "runtime": "Ollama 0.40.23 (live service), thinking off",
+    "solo_baseline": {
+      "n": 8,
+      "ttft_p50_s": 0.155,
+      "ttft_p95_s": 0.17,
+      "total_p50_s": 0.232,
+      "total_p95_s": 1.908,
+      "host_used_gb": 84.725,
+      "swap_used_gb": 6.095,
+      "gpu_total_gb": 22.656
+    }
+  },
+  "runtimes_under_test": {
+    "ollama": "Isolated Ollama 0.40.23 (separate install, separate model store)",
+    "vulkan": "llama.cpp Vulkan b13385 (451ada150), llama-server"
+  },
+  "preregistration": {
+    "lock_sha256": "fd59413f5f40a44f89ddf67e16a4d152ba2816b6547fa18cd1ae9a52a30b44cf",
+    "lock_note": "SHA-256 of the lock manifest covering the pre-registration, the 16-task slate, and all task fixtures and checkers (114 files). Locked 2026-12-18 9:39 PM CST, before the first weight pull or model call. All 114 files re-verified OK before and after the run.",
+    "files_in_lock_manifest": 114
+  },
+  "blind_protocol": "Outputs were relabelled with random IDs; the key was opened only after all automated scores and logged overrides were final. Every task is graded by an automated checker (unit tests, exit code, output diff, or file-state hash). No LLM judge.",
+  "categories": {
+    "P": "Python bug fixes (4)",
+    "T": "Bash / CLI / terminal (4)",
+    "M": "Repo-style multi-file edits (4)",
+    "U": "Tool-use coding (4)"
+  },
+  "models": {
+    "Qwen3.8-27B": {
+      "name": "Qwen3.8-27B",
+      "description": "Qwen3.8-27B (dense, 27B)",
+      "rank": 1,
+      "blind_id": "B02",
+      "weights": {
+        "huggingface_repo": "lmstudio-community/Qwen3.8-27B-GGUF",
+        "file": "Qwen3.8-27B-Q4_K_M.gguf",
+        "quant": "Q4_K_M",
+        "bytes": 16810714336,
+        "sha256": "e00082f779fa385cee8c68a3ec8833a75778cc87272240b942f74e0b8243e520"
+      },
+      "ollama_tool_call_hard_gate": "PASS",
+      "vulkan_openai_tool_call": "PASS",
+      "blind_suite": {
+        "runtime": "ollama",
+        "score": 16,
+        "max": 16,
+        "runs_passed": 32,
+        "runs_total": 32,
+        "by_category": {
+          "P": 4,
+          "T": 4,
+          "M": 4,
+          "U": 4
+        },
+        "total_wall_s": 3519.1
+      },
+      "coload_ollama": {
+        "decode_tok_s": 12.74,
+        "ttft_4k_p50_s": 0.146,
+        "ttft_4k_p95_s": 13.204,
+        "qwen4_slowdown_p50_x": 5.41,
+        "qwen4_slowdown_p95_x": 4.56,
+        "contention_3x_flag": true,
+        "peak_host_used_gb": 105.169,
+        "peak_gpu_total_gb": 41.804,
+        "peak_swap_gb": 8.59
+      },
+      "coload_vulkan": {
+        "decode_tok_s": 12.36,
+        "ttft_4k_p50_s": 0.137,
+        "ttft_4k_p95_s": 10.975,
+        "qwen4_slowdown_p50_x": 4.59,
+        "qwen4_slowdown_p95_x": 5.02,
+        "contention_3x_flag": true,
+        "peak_host_used_gb": 103.568,
+        "peak_gpu_total_gb": 43.277,
+        "peak_swap_gb": 8.59
+      },
+      "multi_file_audit": {
+        "passed": 8,
+        "total": 8,
+        "untracked_scratch_files": []
+      }
+    },
+    "Qwen3-Coder-30B-A3B": {
+      "name": "Qwen3-Coder-30B-A3B",
+      "description": "Qwen3-Coder-30B-A3B-Instruct (MoE, 30B total / 3B active)",
+      "rank": 2,
+      "blind_id": "B01",
+      "weights": {
+        "huggingface_repo": "unsloth/Qwen3-Coder-30B-A3B-Instruct-GGUF",
+        "file": "Qwen3-Coder-30B-A3B-Instruct-Q4_K_M.gguf",
+        "quant": "Q4_K_M",
+        "bytes": 18556689568,
+        "sha256": "fadc3e5f8d42bf7e894a785b05082e47daee4df26680389817e2093056f088ad"
+      },
+      "ollama_tool_call_hard_gate": "PASS",
+      "vulkan_openai_tool_call": "PASS",
+      "blind_suite": {
+        "runtime": "ollama",
+        "score": 13.5,
+        "max": 16,
+        "runs_passed": 27,
+        "runs_total": 32,
+        "by_category": {
+          "P": 4,
+          "T": 2.5,
+          "M": 4,
+          "U": 3
+        },
+        "total_wall_s": 779.6
+      },
+      "coload_ollama": {
+        "decode_tok_s": 56.65,
+        "ttft_4k_p50_s": 0.022,
+        "ttft_4k_p95_s": 2.105,
+        "qwen4_slowdown_p50_x": 3.09,
+        "qwen4_slowdown_p95_x": 1.98,
+        "contention_3x_flag": false,
+        "peak_host_used_gb": 106.238,
+        "peak_gpu_total_gb": 44.868,
+        "peak_swap_gb": 8.59
+      },
+      "coload_vulkan": {
+        "decode_tok_s": 60.7,
+        "ttft_4k_p50_s": 0.02,
+        "ttft_4k_p95_s": 2.253,
+        "qwen4_slowdown_p50_x": 2.04,
+        "qwen4_slowdown_p95_x": 2.18,
+        "contention_3x_flag": false,
+        "peak_host_used_gb": 104.818,
+        "peak_gpu_total_gb": 45.703,
+        "peak_swap_gb": 8.59
+      },
+      "multi_file_audit": {
+        "passed": 8,
+        "total": 8,
+        "untracked_scratch_files": [
+          "M3(seed42): test.txt, test_invalid.txt, test_validation.py",
+          "M3(seed43): simple_test.py, test.py"
+        ]
+      }
+    },
+    "Muse Glimmer 1.5 30B": {
+      "name": "Muse Glimmer 1.5 30B",
+      "description": "Muse Glimmer 1.5 (30B dense + vision encoder, text-only here)",
+      "rank": 3,
+      "blind_id": "B04",
+      "weights": {
+        "huggingface_repo": "meta-models/Muse-Glimmer-1.5-30B-GGUF",
+        "file": "Muse-Glimmer-1.5-30B-INT4-Q4_K.gguf",
+        "quant": "INT4 (Q4_K)",
+        "bytes": 15686273440,
+        "sha256": "ded20b3bb3e98b9872a53e6e4c59b4b2e4c77d793c9559ac5c534d415addeb91"
+      },
+      "ollama_tool_call_hard_gate": "FAIL",
+      "vulkan_openai_tool_call": "PASS",
+      "blind_suite": {
+        "runtime": "vulkan",
+        "score": 16,
+        "max": 16,
+        "runs_passed": 32,
+        "runs_total": 32,
+        "by_category": {
+          "P": 4,
+          "T": 4,
+          "M": 4,
+          "U": 4
+        },
+        "total_wall_s": 3316.2
+      },
+      "coload_ollama": {
+        "decode_tok_s": 13.9,
+        "ttft_4k_p50_s": 0.344,
+        "ttft_4k_p95_s": 10.721,
+        "qwen4_slowdown_p50_x": 5.32,
+        "qwen4_slowdown_p95_x": 4.21,
+        "contention_3x_flag": true,
+        "peak_host_used_gb": 100.653,
+        "peak_gpu_total_gb": 38.878,
+        "peak_swap_gb": 8.589
+      },
+      "coload_vulkan": {
+        "decode_tok_s": 13.72,
+        "ttft_4k_p50_s": 0.325,
+        "ttft_4k_p95_s": 10.693,
+        "qwen4_slowdown_p50_x": 4.84,
+        "qwen4_slowdown_p95_x": 5.49,
+        "contention_3x_flag": true,
+        "peak_host_used_gb": 98.444,
+        "peak_gpu_total_gb": 39.805,
+        "peak_swap_gb": 8.589
+      },
+      "multi_file_audit": {
+        "passed": 8,
+        "total": 8,
+        "untracked_scratch_files": []
+      },
+      "disqualified_from_ollama_seat": true,
+      "ollama_tool_call_failure": "HTTP 500 Jinja template exception on the tool-result round trip (tool message has no name and no matching tool_call_id); thinking text leaked into content on one generate check; 0 content characters on a neutral chat check at max_tokens=200.",
+      "reasoning_mode_sweep_vulkan_8tasks": {
+        "low": {
+          "strength": 8,
+          "passed": 8,
+          "total": 8,
+          "total_wall_s": 366.21,
+          "mean_wall_s": 45.78,
+          "total_eval_tokens": 4651
+        },
+        "medium": {
+          "strength": 32,
+          "passed": 8,
+          "total": 8,
+          "total_wall_s": 534.87,
+          "mean_wall_s": 66.86,
+          "total_eval_tokens": 6874
+        },
+        "high": {
+          "strength": 256,
+          "passed": 8,
+          "total": 8,
+          "total_wall_s": 650.26,
+          "mean_wall_s": 81.28,
+          "total_eval_tokens": 8429
+        },
+        "xhigh": {
+          "strength": 512,
+          "passed": 8,
+          "total": 8,
+          "total_wall_s": 594.16,
+          "mean_wall_s": 74.27,
+          "total_eval_tokens": 7689
+        }
+      }
+    },
+    "Devstral Small 2 24B": {
+      "name": "Devstral Small 2 24B",
+      "description": "Devstral-Small-2-24B-Instruct-2512 (dense, 24B)",
+      "rank": 4,
+      "blind_id": "B03",
+      "weights": {
+        "huggingface_repo": "unsloth/Devstral-Small-2-24B-Instruct-2512-GGUF",
+        "file": "Devstral-Small-2-24B-Instruct-2512-Q4_K_M.gguf",
+        "quant": "Q4_K_M",
+        "bytes": 14334446752,
+        "sha256": "d14ba9edee1bb4c4996a726deb81e49ae81800a3216f0774634238c380aee496"
+      },
+      "ollama_tool_call_hard_gate": "PASS",
+      "vulkan_openai_tool_call": "PASS",
+      "blind_suite": {
+        "runtime": "ollama",
+        "score": 12,
+        "max": 16,
+        "runs_passed": 24,
+        "runs_total": 32,
+        "by_category": {
+          "P": 4,
+          "T": 1,
+          "M": 4,
+          "U": 3
+        },
+        "total_wall_s": 1601.6
+      },
+      "coload_ollama": {
+        "decode_tok_s": 13.57,
+        "ttft_4k_p50_s": 0.088,
+        "ttft_4k_p95_s": 9.177,
+        "qwen4_slowdown_p50_x": 5.43,
+        "qwen4_slowdown_p95_x": 4.97,
+        "contention_3x_flag": true,
+        "peak_host_used_gb": 104.378,
+        "peak_gpu_total_gb": 43.291,
+        "peak_swap_gb": 8.59
+      },
+      "coload_vulkan": {
+        "decode_tok_s": 12.93,
+        "ttft_4k_p50_s": 0.082,
+        "ttft_4k_p95_s": 8.595,
+        "qwen4_slowdown_p50_x": 5.07,
+        "qwen4_slowdown_p95_x": 6.13,
+        "contention_3x_flag": true,
+        "peak_host_used_gb": 104.242,
+        "peak_gpu_total_gb": 43.95,
+        "peak_swap_gb": 8.59
+      },
+      "multi_file_audit": {
+        "passed": 8,
+        "total": 8,
+        "untracked_scratch_files": [
+          "M3(seed43): test_fix.py"
+        ]
+      }
+    }
+  },
+  "memory_notes": {
+    "ceiling_gb": 110,
+    "result": "Peak host memory used stayed between 98.44 GB and 106.24 GB across all co-load cells, under the 110 GB ceiling. No out-of-memory events and no thrashing.",
+    "swap": "Swap in use was 6.10 GB at the resident-only baseline and rose by 2.49 GB to 8.59 GB, flat across all four candidates. The pre-registered memory rule also asked for no swap growth, so that part of the rule was not met; it is disclosed here."
+  },
+  "run_incident": "Early isolated-Ollama coding runs hit a per-user disk quota on the temporary filesystem used by the ROCm kernel-compiler cache (HTTP 500). Cache locations were redirected to disk, and only the 82 void HTTP 500 cells were rerun, as the pre-registration allows. All valid runs were kept and the pre-registration was not changed.",
+  "live_stack_integrity": {
+    "note": "Hashes of the live chat and retrieval client code and the live state files were identical before and after the benchmark. The temporary benchmark servers were confirmed stopped afterwards.",
+    "live_client_code_sha256": {
+      "chat_client": "d21e0aff25e1563bcb11ec9d8f09ed19c08e4eae8f2c2d1f87c6d5a9880eca7c",
+      "retrieval_client": "9003edd11ca7de6f115ca8a15372dc267af8b4338e754f959f343ac878e53724"
+    },
+    "live_state_files_sha256_identical_before_after": true,
+    "benchmark_servers_stopped_after_run": true
+  },
+  "privacy": "Raw prompts, raw model outputs, and the blind key are not published."
+}

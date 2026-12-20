@@ -26,7 +26,7 @@
     <link rel="preload" href="fonts/inter-latin-var.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="preload" href="fonts/jetbrains-mono-latin-var.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="citadel.css?v=20261213e">
-    <link rel="stylesheet" href="research.css?v=20261217c">
+    <link rel="stylesheet" href="research.css?v=20261220a">
 </head>
 <body>
     <div class="grid-bg"></div>
@@ -61,11 +61,12 @@
             <p class="subtitle">Local AI Models Measured</p>
             <p class="rd-status rd-status--live">
                 <span class="rd-status__dot" aria-hidden="true"></span>
-                Latest release: December 17, 2026 &middot; Qwen4 follow-on &middot; Suite v1.1.0
+                Latest release: December 20, 2026 &middot; Coder-seat benchmark &middot; 4 models
             </p>
             <nav class="rd-toc" aria-label="On this page">
+                <a href="#r-2026-12-20-coder-seat">Coder-seat benchmark</a>
                 <a href="#followon">Qwen4 follow-on</a>
-                <a href="#latest">Latest results</a>
+                <a href="#latest">Agent-suite results</a>
                 <a href="#findings">Findings</a>
                 <a href="#method">Method</a>
                 <a href="#failures">Failures and limits</a>
@@ -77,6 +78,243 @@
     </header>
 
     <main class="rd">
+
+        <!-- RELEASE 2026-12-20: CODER-SEAT BENCHMARK -->
+        <section id="r-2026-12-20-coder-seat" class="rd-section" aria-labelledby="coder-title">
+            <div class="rd-wrap">
+                <div class="section-head section-head--split">
+                    <div>
+                        <p class="eyebrow">Release &middot; 2026-12-20</p>
+                        <h2 id="coder-title" class="rd-title">Four local coders, one busy workstation</h2>
+                        <p class="rd-kicker">Accuracy vs. speed when the chat model stays loaded</p>
+                    </div>
+                    <p class="section-head__lede">We benchmarked four open-weight coding models on a single 128 GB AMD Strix Halo workstation while our always-on resident chat model (Qwen4-35B-A3B) stayed loaded in memory. The most accurate drop-in coder and the fastest, least disruptive coder turned out to be two different models.</p>
+                </div>
+
+                <dl class="rd-meta">
+                    <div><dt>Release</dt><dd>2026-12-20</dd></div>
+                    <div><dt>Bench run</dt><dd>December 18&ndash;19, 2026</dd></div>
+                    <div><dt>Suite</dt><dd>16 coding tasks &middot; scored /16</dd></div>
+                    <div><dt>Hardware</dt><dd>AMD Ryzen AI Max+ 395 &middot; 128 GB unified</dd></div>
+                </dl>
+
+                <div class="rd-prose">
+                    <h3 class="rd-subhead">The short version</h3>
+                    <ul class="rd-keypoints">
+                        <li><b>Qwen3.8-27B</b> was the most accurate model that plugs straight into Ollama: <b>16 / 16 (100%)</b> on our blind coding suite, and it passed the tool-call check.</li>
+                        <li><b>Qwen3-Coder-30B-A3B</b> was the speed pick: <b>13.5 / 16 (84.4%)</b>, but <b>4.4x faster</b> (56.65 tok/s vs 12.74 tok/s on Ollama). It was also the only model that kept the resident chat model responsive.</li>
+                        <li><b>Muse Glimmer 1.5</b> scored <b>16 / 16</b> on llama.cpp Vulkan, but it failed our Ollama tool-call check, so it can&rsquo;t drop into an Ollama setup as-is. Turning its reasoning down to <code>low</code> kept a perfect score and cut its time by <b>38%</b>.</li>
+                        <li><b>Devstral Small 2 24B</b> scored <b>12 / 16 (75%)</b>. It didn&rsquo;t beat Qwen3.8-27B on accuracy or Qwen3-Coder-30B-A3B on accuracy or speed.</li>
+                        <li><b>Our takeaway:</b> queue jobs for a dense coder one at a time. A mixture-of-experts coder can run alongside live chat.</li>
+                    </ul>
+
+                    <h3 class="rd-subhead rd-subhead--spaced">Why we ran it this way</h3>
+                    <p>Most local-model benchmarks load one model at a time on an idle machine. That&rsquo;s not how a real local setup behaves. On our workstation, one model is always on: <b>resident Qwen4-35B-A3B</b>, our always-on chat model, running on Ollama 0.40.23 with thinking off. A coding model has to share the same unified memory and the same GPU with it.</p>
+                    <p>So we tested the question that matters in practice: <b>which coding model does good work without slowing down the chat model people are talking to?</b></p>
+                    <p>We ran four candidates, all at 4-bit, on a single Minisforum MS-S1 Max workstation (AMD Ryzen AI Max+ 395 / Strix Halo, 128 GB unified memory):</p>
+                </div>
+
+                <div class="rd-table-scroll" role="region" aria-labelledby="coder-cand-caption" tabindex="0">
+                    <table class="rd-table rd-followon">
+                        <caption id="coder-cand-caption">The four candidates</caption>
+                        <thead><tr><th scope="col">Candidate</th><th scope="col">Type</th><th scope="col">Quant</th></tr></thead>
+                        <tbody>
+                            <tr><th scope="row">Qwen3.8-27B</th><td>Dense, 27B</td><td>Q4_K_M</td></tr>
+                            <tr><th scope="row">Qwen3-Coder-30B-A3B</th><td>Mixture-of-experts, 30B total / 3B active</td><td>Q4_K_M</td></tr>
+                            <tr><th scope="row">Muse Glimmer 1.5 30B</th><td>Dense, 30B</td><td>INT4 (Q4_K)</td></tr>
+                            <tr><th scope="row">Devstral Small 2 24B</th><td>Dense, 24B</td><td>Q4_K_M</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+                <p class="rd-table-note">Each model was measured on two runtimes: an isolated Ollama 0.40.23 install and llama.cpp Vulkan (build b13385). Both runtimes loaded the same GGUF file for each model.</p>
+
+                <div class="rd-prose">
+                    <h3 class="rd-subhead rd-subhead--spaced">Locked before the first model call</h3>
+                    <p>Before any weights were downloaded or any model was called, we wrote down the rules: the 16 tasks, the grading, the pass/fail gates, and the ranking. Then we locked them with a SHA-256 hash.</p>
+                </div>
+                <div class="rd-hashes rd-hashes--inline">
+                    <dl>
+                        <div><dt>Pre-registration lock (SHA-256)</dt><dd><code>fd59413f5f40a44f89ddf67e16a4d152ba2816b6547fa18cd1ae9a52a30b44cf</code></dd></div>
+                    </dl>
+                    <p class="rd-hashes__intro rd-hashes__intro--after">The lock covers 114 files: the pre-registration, the task slate, and every task fixture and checker. All 114 were re-checked and matched before and after the run.</p>
+                </div>
+                <div class="rd-prose">
+                    <p>The suite has 16 tasks in four groups of four:</p>
+                    <ul class="rd-keypoints rd-keypoints--plain">
+                        <li><b>P:</b> Python bug fixes</li>
+                        <li><b>T:</b> Bash, command-line, and terminal work</li>
+                        <li><b>M:</b> multi-file edits across a small repository</li>
+                        <li><b>U:</b> tool-use coding, where the model has to call file and shell tools</li>
+                    </ul>
+                    <p>Every task is graded by an automated checker, such as unit tests, an exit code, an output diff, or a file hash. No LLM judge was used. Each task ran twice (seeds 42 and 43), and the model&rsquo;s score is the average. Outputs were scored under random labels, and the label key was opened only after scoring was final.</p>
+                    <p>A separate <b>hard gate</b> checked whether each model could make tool calls through copies of our production chat client on Ollama. A model that fails that gate can&rsquo;t be a drop-in Ollama coder, however well it codes.</p>
+
+                    <h3 class="rd-subhead rd-subhead--spaced">Results</h3>
+                </div>
+
+                <div class="rd-table-scroll rd-table-scroll--stack" role="region" aria-labelledby="coder-results-caption" tabindex="0">
+                    <table class="rd-table rd-coder">
+                        <caption id="coder-results-caption">Coder-seat results, with resident Qwen4-35B-A3B loaded throughout</caption>
+                        <thead>
+                            <tr>
+                                <th scope="col" class="num">Rank</th>
+                                <th scope="col">Model</th>
+                                <th scope="col">Ollama tool-call gate</th>
+                                <th scope="col" class="num">Blind score (/16)</th>
+                                <th scope="col" class="num">Total time, 32 runs</th>
+                                <th scope="col" class="num">Speed, tok/s (Ollama / Vulkan)</th>
+                                <th scope="col" class="num">Resident slowdown, p95 (Ollama / Vulkan)</th>
+                                <th scope="col" class="num">Peak memory, GB (Ollama / Vulkan)</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td data-label="Rank" class="num rd-rank">1</td>
+                                <th scope="row">Qwen3.8-27B</th>
+                                <td data-label="Ollama tool-call gate">Pass</td>
+                                <td data-label="Blind score (/16)" class="num"><b>16.0</b> (100%)</td>
+                                <td data-label="Total time, 32 runs" class="num">3,519.1 s</td>
+                                <td data-label="Speed, tok/s (Ollama / Vulkan)" class="num">12.74 / 12.36</td>
+                                <td data-label="Resident slowdown, p95 (Ollama / Vulkan)" class="num">4.56x / 5.02x</td>
+                                <td data-label="Peak memory, GB (Ollama / Vulkan)" class="num">105.17 / 103.57</td>
+                            </tr>
+                            <tr>
+                                <td data-label="Rank" class="num rd-rank">2</td>
+                                <th scope="row">Qwen3-Coder-30B-A3B</th>
+                                <td data-label="Ollama tool-call gate">Pass</td>
+                                <td data-label="Blind score (/16)" class="num">13.5 (84.4%)</td>
+                                <td data-label="Total time, 32 runs" class="num"><b>779.6 s</b></td>
+                                <td data-label="Speed, tok/s (Ollama / Vulkan)" class="num"><b>56.65 / 60.70</b></td>
+                                <td data-label="Resident slowdown, p95 (Ollama / Vulkan)" class="num"><b>1.98x / 2.18x</b></td>
+                                <td data-label="Peak memory, GB (Ollama / Vulkan)" class="num">106.24 / 104.82</td>
+                            </tr>
+                            <tr>
+                                <td data-label="Rank" class="num rd-rank">3</td>
+                                <th scope="row">Muse Glimmer 1.5 30B</th>
+                                <td data-label="Ollama tool-call gate" class="rd-gate-fail">Fail</td>
+                                <td data-label="Blind score (/16)" class="num"><b>16.0</b> (100%, on Vulkan)</td>
+                                <td data-label="Total time, 32 runs" class="num">3,316.2 s</td>
+                                <td data-label="Speed, tok/s (Ollama / Vulkan)" class="num">13.90 / 13.72</td>
+                                <td data-label="Resident slowdown, p95 (Ollama / Vulkan)" class="num">4.21x / 5.49x</td>
+                                <td data-label="Peak memory, GB (Ollama / Vulkan)" class="num"><b>100.65 / 98.44</b></td>
+                            </tr>
+                            <tr>
+                                <td data-label="Rank" class="num rd-rank">4</td>
+                                <th scope="row">Devstral Small 2 24B</th>
+                                <td data-label="Ollama tool-call gate">Pass</td>
+                                <td data-label="Blind score (/16)" class="num">12.0 (75.0%)</td>
+                                <td data-label="Total time, 32 runs" class="num">1,601.6 s</td>
+                                <td data-label="Speed, tok/s (Ollama / Vulkan)" class="num">13.57 / 12.93</td>
+                                <td data-label="Resident slowdown, p95 (Ollama / Vulkan)" class="num">4.97x / 6.13x</td>
+                                <td data-label="Peak memory, GB (Ollama / Vulkan)" class="num">104.38 / 104.24</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+                <p class="rd-table-note">Resident slowdown compares how long resident Qwen4-35B-A3B took to answer (p95) while the coder was generating with how long it took on its own. Its solo p95 was 1.908 s.</p>
+
+                <div class="rd-charts">
+                    <figure class="rd-chart">
+                        <div class="rd-chart__frame"><a href="rd-assets/2026-12-20/01-accuracy-vs-speed.png" class="rd-chart__link"><img src="rd-assets/2026-12-20/01-accuracy-vs-speed.webp" width="1600" height="1104" loading="lazy" alt="Two-panel bar chart. Left, blind coding score out of 16: Qwen3.8-27B 16 of 16 (100%), Qwen3-Coder-30B-A3B 13.5 of 16 (84.4%), Muse Glimmer 1.5 16 of 16 (100%, hatched because it was scored on llama.cpp Vulkan after failing the Ollama tool-call gate), Devstral Small 2 12 of 16 (75%). Right, decode speed in tokens per second, Ollama then Vulkan: Qwen3.8-27B 12.74 and 12.36, Qwen3-Coder-30B-A3B 56.65 and 60.70, Muse Glimmer 1.5 13.90 and 13.72, Devstral Small 2 13.57 and 12.93."><span class="rd-chart__zoom">Tap to enlarge</span></a></div>
+                        <figcaption><span class="rd-chart__num">Fig. 1</span> Accuracy and speed split between two models. Qwen3.8-27B and Muse Glimmer 1.5 both scored 16 / 16. Qwen3-Coder-30B-A3B scored 13.5 / 16 but generated tokens about 4.4x faster.</figcaption>
+                    </figure>
+                </div>
+
+                <div class="rd-prose">
+                    <h3 class="rd-subhead rd-subhead--spaced">The accuracy vs. speed split</h3>
+                    <p>The headline is a trade-off, not a single winner.</p>
+                    <p><b>Qwen3.8-27B got everything right.</b> It passed all 32 runs, including every terminal task. It also left no stray files behind. The cost is speed. As a dense 27B model, it generates at about 12.7 tok/s, and the full suite took it 3,519.1 s.</p>
+                    <p><b>Qwen3-Coder-30B-A3B is a mixture-of-experts model, so it only uses about 3B parameters per token.</b> That makes it fast: 56.65 tok/s on Ollama and 60.70 tok/s on Vulkan. It finished the suite in 779.6 s, about 4.5x sooner than Qwen3.8-27B. It gave up 2.5 points, all on terminal and tool-use tasks. It missed one run of a log-parsing task, failed both runs of a symlink task, and got a dataset summary wrong in both runs.</p>
+                    <p><b>Devstral Small 2</b> had the same weak spots and more of them, scoring 1 / 4 on terminal tasks.</p>
+                </div>
+
+                <div class="rd-charts">
+                    <figure class="rd-chart">
+                        <div class="rd-chart__frame"><a href="rd-assets/2026-12-20/04-category-breakdown.png" class="rd-chart__link"><img src="rd-assets/2026-12-20/04-category-breakdown.webp" width="1600" height="1056" loading="lazy" alt="Grouped bar chart of blind suite score by category, 4 tasks each. All four models score 4 of 4 on Python bug fixes and on multi-file edits. On terminal tasks: Qwen3.8-27B 4, Qwen3-Coder-30B-A3B 2.5, Muse Glimmer 1.5 4, Devstral Small 2 1. On tool-use tasks: 4, 3, 4 and 3 in the same order."><span class="rd-chart__zoom">Tap to enlarge</span></a></div>
+                        <figcaption><span class="rd-chart__num">Fig. 2</span> Every model scored 4 / 4 on Python bug fixes and on multi-file edits. All separation came from terminal tasks and tool-use tasks.</figcaption>
+                    </figure>
+                </div>
+
+                <div class="rd-prose">
+                    <p>We also checked the multi-file results by hand after unblinding. Every pass was genuine. Two models did leave scratch test files behind in one task: Devstral Small 2 left one, and Qwen3-Coder-30B-A3B left five across its two runs. The grader checks behavior, not tidiness, so this didn&rsquo;t change any score. We&rsquo;re noting it anyway.</p>
+
+                    <h3 class="rd-subhead rd-subhead--spaced">Sharing the machine with the resident model</h3>
+                </div>
+
+                <div class="rd-charts rd-charts--tight">
+                    <figure class="rd-chart">
+                        <div class="rd-chart__frame"><a href="rd-assets/2026-12-20/02-contention-and-memory.png" class="rd-chart__link"><img src="rd-assets/2026-12-20/02-contention-and-memory.webp" width="1600" height="1104" loading="lazy" alt="Two-panel bar chart. Left, slowdown of resident Qwen4-35B-A3B at p95 while each coder decoded, Ollama then Vulkan: Qwen3.8-27B 4.56x and 5.02x, Qwen3-Coder-30B-A3B 1.98x and 2.18x, Muse Glimmer 1.5 4.21x and 5.49x, Devstral Small 2 4.97x and 6.13x. Only Qwen3-Coder-30B-A3B stays under the dashed 3.0x threshold. Right, peak host memory in GB: between 98.44 and 106.24 for every model, all under the 110 GB ceiling; the resident model alone used 84.7 GB."><span class="rd-chart__zoom">Tap to enlarge</span></a></div>
+                        <figcaption><span class="rd-chart__num">Fig. 3</span> Left: how much slower resident Qwen4-35B-A3B answered while each coder was generating. Right: peak memory with both models loaded, against the 110 GB ceiling.</figcaption>
+                    </figure>
+                </div>
+
+                <div class="rd-prose">
+                    <p>This is where the mixture-of-experts design paid off. While Qwen3-Coder-30B-A3B was generating, the resident chat model&rsquo;s p95 response time rose <b>1.98x</b> on Ollama and <b>2.18x</b> on Vulkan. That kept it under our pre-set 3.0x threshold. Every other candidate pushed the resident model to between <b>4.21x and 6.13x</b>.</p>
+                    <p>Memory was not the deciding factor. Peak memory use landed between <b>98.44 GB and 106.24 GB</b> in every co-load test, under the 110 GB ceiling, with no out-of-memory errors. Swap use did rise by 2.49 GB from a 6.10 GB baseline, to 8.59 GB, and it rose by the same amount for all four models. Our pre-registered memory rule also asked for no swap growth, so that part of the rule wasn&rsquo;t met. We&rsquo;re reporting it rather than leaving it out.</p>
+
+                    <h3 class="rd-subhead rd-subhead--spaced">Muse Glimmer 1.5: perfect scores, wrong runtime</h3>
+                    <p>Muse Glimmer 1.5 is a strong coder. It scored 16 / 16 on Vulkan and passed the tool-call check on Vulkan&rsquo;s OpenAI-compatible API.</p>
+                    <p>On Ollama, it failed the hard gate. When a tool result was sent back to the model, Ollama returned an <b>HTTP 500 error from the model&rsquo;s chat template</b>, with the message <code>tool message has no name and no matching tool_call_id</code>. It also let thinking text leak into the visible answer on one check, and it returned an empty reply on a short chat check with a 200-token cap. Because our stack talks to models through Ollama, Glimmer 1.5 can&rsquo;t be a drop-in coder there. It would need a separate llama.cpp Vulkan server, which is a different setup.</p>
+                </div>
+
+                <div class="rd-charts rd-charts--tight">
+                    <figure class="rd-chart">
+                        <div class="rd-chart__frame"><a href="rd-assets/2026-12-20/03-glimmer-reasoning-sweep.png" class="rd-chart__link"><img src="rd-assets/2026-12-20/03-glimmer-reasoning-sweep.webp" width="1600" height="1072" loading="lazy" alt="Bar chart of Muse Glimmer 1.5 on llama.cpp Vulkan across reasoning modes low, medium, high and xhigh, on an 8-task subset. Every mode scored 8 of 8. Total time: low 366.2 s, medium 534.9 s, high 650.3 s, xhigh 594.2 s. Low took 38% less time than xhigh. Side panel, generated tokens: 4,651, 6,874, 8,429 and 7,689."><span class="rd-chart__zoom">Tap to enlarge</span></a></div>
+                        <figcaption><span class="rd-chart__num">Fig. 4</span> Muse Glimmer 1.5 on Vulkan, across its four reasoning modes, on an 8-task subset of terminal and tool-use tasks.</figcaption>
+                    </figure>
+                </div>
+
+                <div class="rd-prose">
+                    <p>We also tested Glimmer 1.5&rsquo;s four reasoning modes. It can&rsquo;t turn reasoning off, and <code>xhigh</code> is its default. On the 8-task subset, <b>every mode scored 8 / 8</b>:</p>
+                </div>
+                <div class="rd-table-scroll" role="region" aria-labelledby="coder-sweep-caption" tabindex="0">
+                    <table class="rd-table rd-followon rd-sweep">
+                        <caption id="coder-sweep-caption">Muse Glimmer 1.5 reasoning modes, llama.cpp Vulkan, 8-task subset</caption>
+                        <thead><tr><th scope="col">Mode</th><th scope="col" class="num">Reasoning strength</th><th scope="col" class="num">Score</th><th scope="col" class="num">Total time</th><th scope="col" class="num">Generated tokens</th></tr></thead>
+                        <tbody>
+                            <tr><th scope="row"><code>low</code></th><td class="num">8</td><td class="num">8 / 8</td><td class="num"><b>366.21 s</b></td><td class="num">4,651</td></tr>
+                            <tr><th scope="row"><code>medium</code></th><td class="num">32</td><td class="num">8 / 8</td><td class="num">534.87 s</td><td class="num">6,874</td></tr>
+                            <tr><th scope="row"><code>high</code></th><td class="num">256</td><td class="num">8 / 8</td><td class="num">650.26 s</td><td class="num">8,429</td></tr>
+                            <tr><th scope="row"><code>xhigh</code> (default)</th><td class="num">512</td><td class="num">8 / 8</td><td class="num">594.16 s</td><td class="num">7,689</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+                <div class="rd-prose">
+                    <p class="rd-prose__after"><code>low</code> took 61.6% of the time <code>xhigh</code> took. That&rsquo;s <b>38% less time for the same score</b>. For bounded coding tasks like these, more reasoning didn&rsquo;t buy more accuracy.</p>
+
+                    <h3 class="rd-subhead rd-subhead--spaced">What this means for a local setup</h3>
+                    <p><b>If accuracy matters most,</b> Qwen3.8-27B is the pick for a drop-in Ollama coder. It was perfect on the suite and passed the tool gate. Because it slows the resident chat model by 4.56x to 5.02x when both generate at once, <b>run its jobs one at a time in a queue</b> instead of alongside live chat.</p>
+                    <p><b>If speed and a responsive chat model matter most,</b> Qwen3-Coder-30B-A3B is the pick. It&rsquo;s 4.4x faster and the only model under the 3x contention threshold, <b>so it can run alongside live chat</b>. The trade-off is 2.5 points on terminal and tool-use edge cases.</p>
+                    <p><b>Muse Glimmer 1.5</b> is worth watching, but only behind a llama.cpp server, and at <code>low</code> reasoning for tasks like these.</p>
+                    <p class="rd-prose__flag">This benchmark ranks and recommends only. No model in our live setup was changed because of it.</p>
+
+                    <h3 class="rd-subhead rd-subhead--spaced">Failures, limits, and caveats</h3>
+                    <ul class="rd-limits__list">
+                        <li>Early Ollama coding runs hit a per-user disk quota on a temporary filesystem, which caused HTTP 500 errors. We moved the cache to disk and reran only the 82 failed cells, as the pre-registration allows. All valid runs were kept, and the rules didn&rsquo;t change.</li>
+                        <li>One machine, 16 tasks, 2 runs per task. This is not a general ranking of coding models.</li>
+                        <li>Glimmer 1.5 ran the scored suite on Vulkan because it failed the Ollama tool gate. Its reasoning sweep also ran on Vulkan only.</li>
+                        <li>Swap grew by 2.49 GB during co-load for every model, as noted above.</li>
+                        <li>Raw prompts and model outputs stay private. The hashes below pin what ran.</li>
+                    </ul>
+                </div>
+
+                <div class="rd-hashes">
+                    <p class="rd-hashes__intro">Transparency. Raw prompts, raw model outputs, and the blind key are not published. These hashes pin what ran.</p>
+                    <dl>
+                        <div><dt>Pre-registration lock (SHA-256)</dt><dd><code>fd59413f5f40a44f89ddf67e16a4d152ba2816b6547fa18cd1ae9a52a30b44cf</code></dd></div>
+                        <div><dt>Qwen3.8-27B &middot; Q4_K_M &middot; 16,810,714,336 bytes</dt><dd><code>e00082f779fa385cee8c68a3ec8833a75778cc87272240b942f74e0b8243e520</code></dd></div>
+                        <div><dt>Qwen3-Coder-30B-A3B-Instruct &middot; Q4_K_M &middot; 18,556,689,568 bytes</dt><dd><code>fadc3e5f8d42bf7e894a785b05082e47daee4df26680389817e2093056f088ad</code></dd></div>
+                        <div><dt>Muse Glimmer 1.5 30B &middot; INT4 (Q4_K) &middot; 15,686,273,440 bytes</dt><dd><code>ded20b3bb3e98b9872a53e6e4c59b4b2e4c77d793c9559ac5c534d415addeb91</code></dd></div>
+                        <div><dt>Devstral Small 2 24B &middot; Q4_K_M &middot; 14,334,446,752 bytes</dt><dd><code>d14ba9edee1bb4c4996a726deb81e49ae81800a3216f0774634238c380aee496</code></dd></div>
+                        <div><dt>Hardware</dt><dd>Minisforum MS-S1 Max &middot; AMD Ryzen AI Max+ 395 (Strix Halo) &middot; 128 GB unified memory</dd></div>
+                        <div><dt>Runtimes</dt><dd>Ollama 0.40.23 (isolated install) &middot; llama.cpp Vulkan b13385 (451ada150)</dd></div>
+                        <div><dt>Resident model</dt><dd>Qwen4-35B-A3B on the live Ollama 0.40.23 service, thinking off</dd></div>
+                    </dl>
+                    <p class="rd-hashes__intro rd-hashes__intro--after">The live chat and retrieval client code was hashed before and after the run, and the hashes matched. The temporary benchmark servers were shut down afterward.</p>
+                    <p class="rd-hashes__data"><a href="rd-assets/2026-12-20/results-public.json" download>Download the data: results-public.json</a> <span>Scores, timings, memory, contention, and hashes</span></p>
+                </div>
+            </div>
+        </section>
 
         <!-- FOLLOW-ON: QWEN4 ON CURRENT OLLAMA -->
         <section id="followon" class="rd-section" aria-labelledby="followon-title">
@@ -128,7 +366,7 @@
             <div class="rd-wrap">
                 <div class="section-head section-head--split">
                     <div>
-                        <p class="eyebrow">01 &middot; Latest results</p>
+                        <p class="eyebrow">01 &middot; Agent-suite results &middot; 2026-12-17</p>
                         <h2 id="latest-title" class="rd-title">Five models, four runtimes, one machine</h2>
                     </div>
                     <p class="section-head__lede">One pre-registered agent suite, run on every model and runtime on the same AMD Strix Halo system. GPU residency checked on every run. The incumbent model is the control.</p>
@@ -585,6 +823,11 @@
                 </div>
 
                 <ol class="rd-archive" reversed>
+                    <li class="rd-archive__entry">
+                        <span class="rd-archive__date">2026-12-20</span>
+                        <h3 class="rd-archive__title"><a href="#r-2026-12-20-coder-seat">Four local coders, one busy workstation</a></h3>
+                        <p class="rd-archive__desc">Four coding models tested while resident Qwen4-35B-A3B stayed loaded. Qwen3.8-27B scored 16/16; Qwen3-Coder-30B-A3B was 4.4x faster and the only model under the 3x contention threshold. <a href="#r-2026-12-20-coder-seat">Results</a></p>
+                    </li>
                     <li class="rd-archive__entry">
                         <span class="rd-archive__date">2026-12-17</span>
                         <h3 class="rd-archive__title"><a href="#r-2026-12-17-qwen4">Follow-on: Qwen4 on a current Ollama</a></h3>
